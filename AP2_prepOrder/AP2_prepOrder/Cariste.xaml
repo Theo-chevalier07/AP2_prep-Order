@@ -8,6 +8,7 @@
              d:DesignHeight="450" d:DesignWidth="800" Loaded="UserControl_Loaded">
     <Grid Background="#2A2A2A">
         <Grid.RowDefinitions>
+            <RowDefinition Height="0.5*" />
             <RowDefinition Height="3*" />
             <RowDefinition Height="1*" />
         </Grid.RowDefinitions>
@@ -17,7 +18,11 @@
             <ColumnDefinition Width="1*" />
         </Grid.ColumnDefinitions>
 
-        <StackPanel Grid.Row="0" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+            <Button Name="btn_back" Content="←" Width="20" Height="40" Cursor="Hand" FontSize="20" FontWeight="Bold" Click="btn_back_Click" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
             <ListView Name="lv_demandes" SelectionMode="Single" Width="500" Height="300" FontFamily="Calibri" FontSize="14" Background="Gray" Foreground="Black" SelectionChanged="lv_demandes_SelectionChanged">
                 <ListView.View>
                     <GridView>
@@ -30,7 +35,7 @@
             </ListView>
         </StackPanel>
 
-        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
             <Button Name="btn_gestion" Content="Gestion du stockage" Width="250" Height="70" Cursor="Hand" FontSize="20" FontWeight="Bold" />
         </StackPanel>
     </Grid>

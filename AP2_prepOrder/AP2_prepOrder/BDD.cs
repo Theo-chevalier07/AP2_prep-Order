@@ -69,7 +69,7 @@ namespace AP2_prepOrder
 
         }
 
-        public async Task<Boolean> DeplacerPalette(int allee_num, int etage_num, int num)
+        public async Task<int> DeplacerPalette(int allee_num, int etage_num, int num)
         {
 
             const string sql = @"UPDATE Emplacement SET quantite = 100 WHERE allee_num = @allee_num AND etage_num = @etage_num and num = @num";
@@ -82,11 +82,9 @@ namespace AP2_prepOrder
             cmd.Parameters.AddWithValue("@etage_num", etage_num);
             cmd.Parameters.AddWithValue("@num", num);
 
-            await using var reader = await cmd.ExecuteReaderAsync();
-            if (!await reader.ReadAsync())
-                return false; // Erreur
+            int resultat = cmd.ExecuteNonQuery();
 
-            return true;
+            return resultat;
 
         }
 

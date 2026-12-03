@@ -44,51 +44,27 @@ namespace AP2_prepOrder
                     codeStockage = laDemande.CodeStockage;
                 }
 
-                int allee_num = 0;
-                int etage_num = 0;
-                int num = 0;
+                int allee_num = codeStockage[1] + codeStockage[2];
+                int etage_num = codeStockage[5] + codeStockage[6];
+                int num = codeStockage[8] + codeStockage[9];
 
-                if (codeStockage[1] != '0')
+                if (codeStockage[1] == '0')
                 {
-
-                    allee_num = codeStockage[1] + codeStockage[2];
-
-                }
-                else
-                {
-
                     allee_num = codeStockage[2];
-
                 }
-
-                if (codeStockage[5] != '0')
+                
+                if (codeStockage[1] == '0')
                 {
-
-                    allee_num = codeStockage[5] + codeStockage[6];
-
-                }
-                else
-                {
-
                     allee_num = codeStockage[6];
-
                 }
-
-                if (codeStockage[8] != '0')
+                
+                if (codeStockage[1] == '0')
                 {
-
-                    allee_num = codeStockage[8] + codeStockage[9];
-
-                }
-                else
-                {
-
                     allee_num = codeStockage[9];
-
                 }
 
-                Boolean requete = await BDD.DeplacerPalette(allee_num, etage_num, num);
-                if (requete)
+                int requete = await BDD.DeplacerPalette(allee_num, etage_num, num);
+                if (requete > 0)
                 {
 
                     MessageBox.Show("La requête a bien été effectuée.");
@@ -101,6 +77,13 @@ namespace AP2_prepOrder
                 }
 
             }
+        }
+
+        private void btn_back_Click(object sender, RoutedEventArgs e)
+        {
+            MainWindow mainWindow = (MainWindow)Application.Current.MainWindow;
+            mainWindow.MainContent.Content = new Connexion();
+            return;
         }
     }
 }

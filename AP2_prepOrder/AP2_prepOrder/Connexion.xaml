@@ -6,39 +6,70 @@
              xmlns:local="clr-namespace:AP2_prepOrder"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid Background="#2A2A2A">
+    <Grid Background="WhiteSmoke">
         <Grid.RowDefinitions>
             <RowDefinition Height="1*" />
             <RowDefinition Height="2*" />
             <RowDefinition Height="1*" />
         </Grid.RowDefinitions>
-
-        <!-- Définition de 2 colonnes -->
         <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1*" />
             <ColumnDefinition Width="1*" />
         </Grid.ColumnDefinitions>
 
-        <Border Grid.Row="0" Width="450" Height="70" Background="White" BorderBrush="Red" BorderThickness="3">
-            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="32" FontWeight="Bold" Foreground="Black">
-                Connexion à Prep'Order
-            </TextBlock>
+        <!-- Partie gauche de la connexion -->
+
+        <Border Grid.Column="0" Grid.RowSpan="3" Background="Firebrick">
+            <StackPanel HorizontalAlignment="Left" Margin="15,0,0,0">
+                <Image Source="/assets/icon.png" Width="200" Height="200" Margin="-115,0,0,0" />
+                <TextBlock FontSize="32" FontWeight="Bold" Foreground="White">
+                Prep'Order
+                </TextBlock>
+                <TextBlock FontSize="16" Foreground="White">
+                Gestion et suivi des préparations
+                </TextBlock>
+                <TextBlock FontSize="16" Foreground="White" Margin="0,0,0,100">
+                 de commande
+                </TextBlock>
+                <TextBlock FontSize="16" Foreground="White">
+                 Base logistique de Heudebouville, Normandie
+                </TextBlock>
+            </StackPanel>
         </Border>
-        <!-- Le StackPanel est centré horizontalement et verticalement dans la Grid -->
-        <StackPanel Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <TextBlock HorizontalAlignment="Center" FontSize="24" Foreground="White" Margin="0,0,0,15">
-                Nom d'utilisateur
+
+        <!-- Partie droite de la connexion -->
+
+        <StackPanel Grid.Row="0" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock FontSize="32" FontWeight="Bold">
+                Identification
+            </TextBlock>
+            <TextBlock FontSize="16">
+                Saisissez vos identifiants pour accéder à votre
+            </TextBlock>
+            <TextBlock FontSize="16">
+                module de travail.
+            </TextBlock>
+        </StackPanel>
+        <StackPanel Grid.Row="1" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock FontSize="20" Margin="0,0,0,15">
+                Identifiant
             </TextBlock>
             <TextBox Name="tbIdentifiant" Width="300" FontSize="20" Margin="0,0,0,15"></TextBox>
-            <TextBlock HorizontalAlignment="Center" FontSize="24" Foreground="White" Margin="0,0,0,15">
+            <TextBlock FontSize="20" Margin="0,0,0,15">
                 Mot de passe
             </TextBlock>
             <PasswordBox Name="tbMdp" Width="300" FontSize="20" Margin="0,0,0,15"></PasswordBox>
             <TextBlock Name="tbErreur" Visibility="Hidden" HorizontalAlignment="Center" FontSize="24" Foreground="Red" Margin="0,0,0,15">
             </TextBlock>
         </StackPanel>
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <Button Name="btn_connexion" Content="Se connecter" Width="170" Height="70" Cursor="Hand" FontSize="20" FontWeight="Bold" IsDefault="True" Click="btn_connexion_Click" />
-            <Button Name="btn_quitter" Content="Quitter l'application" Width="200" Height="70" Cursor="Hand" FontSize="20" FontWeight="Bold" IsDefault="True" Click="btn_quitter_Click" />
+        <StackPanel Grid.Row="2" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Button Name="btn_connexion" Content="Se connecter" Width="250" Height="50"  Margin="0,0,0,15" Background="Firebrick" Foreground="White" Cursor="Hand" FontSize="18" FontWeight="Bold" IsDefault="True" Click="btn_connexion_Click" />
+            <TextBlock FontSize="14">
+                Application interne réservée au personnel technique.
+            </TextBlock>
+            <TextBlock FontSize="14">
+                En cas d'oubli de vos identifiants, contactez votre responsable.
+            </TextBlock>
         </StackPanel>
     </Grid>
 </UserControl>

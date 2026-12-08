@@ -31,20 +31,20 @@ namespace AP2_prepOrder
                 {
                     if (user.Role == "Responsable")
                     {
-                        tbErreur.Visibility = Visibility.Visible;
-                        tbErreur.Text = "Authentification validée ! Mode responsable";
+                        MainWindow mainWindow = (MainWindow)Application.Current.MainWindow;
+                        mainWindow.MainContent.Content = new Responsable();
                         return;
                     }
                     if (user.Role == "Préparateur")
                     {
-                        tbErreur.Visibility = Visibility.Visible;
-                        tbErreur.Text = "Authentification validée ! Mode préparateur";
+                        MainWindow mainWindow = (MainWindow)Application.Current.MainWindow;
+                        mainWindow.MainContent.Content = new Preparateur();
                         return;
                     }
                     if (user.Role == "Cariste")
                     {
-                        tbErreur.Visibility = Visibility.Visible;
-                        tbErreur.Text = "Authentification validée ! Mode cariste";
+                        MainWindow mainWindow = (MainWindow)Application.Current.MainWindow;
+                        mainWindow.MainContent.Content = new Cariste();
                         return;
                     }
                 }

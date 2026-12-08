@@ -55,16 +55,60 @@
             <TextBlock FontSize="20" Margin="0,0,0,15">
                 Identifiant
             </TextBlock>
-            <TextBox Name="tbIdentifiant" Width="300" FontSize="20" Margin="0,0,0,15"></TextBox>
+            <TextBox Name="tbIdentifiant" Width="300" FontSize="20" Margin="0,0,0,15" />
             <TextBlock FontSize="20" Margin="0,0,0,15">
                 Mot de passe
             </TextBlock>
-            <PasswordBox Name="tbMdp" Width="300" FontSize="20" Margin="0,0,0,15"></PasswordBox>
-            <TextBlock Name="tbErreur" Visibility="Hidden" HorizontalAlignment="Center" FontSize="24" Foreground="Red" Margin="0,0,0,15">
-            </TextBlock>
+            <PasswordBox Name="tbMdp" Width="300" FontSize="20" Margin="0,0,0,15" />
+            <TextBlock Name="tbErreur" Visibility="Hidden" FontSize="16" Foreground="Red" />
         </StackPanel>
         <StackPanel Grid.Row="2" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <Button Name="btn_connexion" Content="Se connecter" Height="50"  Margin="0,0,0,15" Background="Firebrick" Foreground="White" Cursor="Hand" FontSize="18" FontWeight="Bold" IsDefault="True" Click="btn_connexion_Click" />
+            <Button Name="btn_connexion" Content="Se connecter" Height="50" Margin="0,0,0,15" Foreground="White" Cursor="Hand" FontSize="18" FontWeight="Bold" IsDefault="True" Click="btn_connexion_Click">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Background">
+                            <Setter.Value>
+                                <SolidColorBrush Color="Firebrick"/>
+                            </Setter.Value>
+                        </Setter>
+
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <ColorAnimation
+                                    Storyboard.TargetProperty="(Button.Background).(SolidColorBrush.Color)"
+                                    To="Red"
+                                    Duration="0:0:0.3"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <ColorAnimation
+                                    Storyboard.TargetProperty="(Button.Background).(SolidColorBrush.Color)"
+                                    To="Firebrick"
+                                    Duration="0:0:0.3"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
             <TextBlock FontSize="14">
                 Application interne réservée au personnel technique.
             </TextBlock>

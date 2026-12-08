@@ -9,8 +9,78 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="ConfStockage.png" />
+    <None Remove="Images\assigner.png" />
+    <None Remove="Images\ConfStockage.png" />
+    <None Remove="Images\DeconectIcone.png" />
+    <None Remove="Images\DetailsIcone.png" />
+    <None Remove="Images\ImportCSVOff.png" />
+    <None Remove="Images\importerCSV.png" />
+    <None Remove="Images\NotifierIcone.png" />
+    <None Remove="Images\RefreshIcone.png" />
+    <None Remove="Images\StatutIcone.png" />
+    <None Remove="Images\StockageIcone.png" />
+    <None Remove="Images\Suivie.png" />
+    <None Remove="Images\UtilisateurIcone.png" />
+    <None Remove="Images\VoirCommandes.png" />
+    <None Remove="Images\VoirCommandesOff.png" />
+    <None Remove="importerCSV.png" />
+    <None Remove="StockageIcone.png" />
+    <None Remove="Suivie.png" />
+    <None Remove="UtilisateurIcone.png" />
+    <None Remove="VoirCommandes.png" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
     <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="ConfStockage.png" />
+    <Resource Include="Images\assigner.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\ConfStockage.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\DeconectIcone.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\DetailsIcone.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\ImportCSVOff.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\importerCSV.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\NotifierIcone.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\RefreshIcone.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\StatutIcone.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\StockageIcone.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\Suivie.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\UtilisateurIcone.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\VoirCommandes.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\VoirCommandesOff.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="StockageIcone.png" />
   </ItemGroup>
 
 </Project>

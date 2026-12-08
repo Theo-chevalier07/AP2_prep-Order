@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:AP2_prepOrder"
              mc:Ignorable="d" 
-             d:DesignHeight="680" d:DesignWidth="1180">
+             d:DesignHeight="700" d:DesignWidth="1280">
     <Grid>
         <Window 
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -191,7 +191,7 @@
                                      FontSize="13"
                                      VerticalContentAlignment="Center"/>
 
-                                    <Button Grid.Column="2"
+                                    <Button x:Name="btn_parcourir" Grid.Column="2"
                                     Content="Parcourir..."
                                     Click="Parcourir_Click"
                                     Style="{StaticResource SecondaryButton}"
@@ -267,18 +267,14 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
 
-                                <ComboBox x:Name="ZoneFilterComboBox"
-                                  Grid.Column="0"
-                                  Height="32"
-                                  VerticalContentAlignment="Center"
-                                  SelectionChanged="Filtre_Changed"/>
+
 
                                 <TextBox x:Name="SearchTextBox"
                                  Grid.Column="2"
                                  Height="32"
                                  Padding="8,4"
                                  VerticalContentAlignment="Center"
-                                 TextChanged="Filtre_Changed"/>
+                                 />
                             </Grid>
 
                             <ListView Grid.Row="4"
@@ -296,10 +292,10 @@
 
                                 <ListView.View>
                                     <GridView>
-                                        <GridViewColumn Header="Clé produit" Width="130" DisplayMemberBinding="{Binding CleProduit}"/>
-                                        <GridViewColumn Header="Nom du produit" Width="280" DisplayMemberBinding="{Binding NomProduit}"/>
-                                        <GridViewColumn Header="Quantité" Width="100" DisplayMemberBinding="{Binding Quantite}"/>
-                                        <GridViewColumn Header="Zone" Width="140" DisplayMemberBinding="{Binding Zone}"/>
+                                        <GridViewColumn Header="Clé produit" Width="130" DisplayMemberBinding="{Binding [0]}"/>
+                                        <GridViewColumn Header="Nom du produit" Width="280" DisplayMemberBinding="{Binding [1]}"/>
+                                        <GridViewColumn Header="Quantité" Width="100" DisplayMemberBinding="{Binding [2]}"/>
+                                        <GridViewColumn Header="Zone" Width="140" DisplayMemberBinding="{Binding [3]}"/>
                                     </GridView>
                                 </ListView.View>
                             </ListView>
@@ -310,17 +306,7 @@
                 <!-- 3. BARRE D'ACTIONS INFÉRIEURE -->
                 <Border Grid.Row="2" Background="White" BorderBrush="#E2E8F0" BorderThickness="0,1,0,0" Padding="20,12">
                     <Grid>
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
-                            <Button Content="Réinitialiser"
-                            Click="Reinitialiser_Click"
-                            Style="{StaticResource SecondaryButton}"
-                            Margin="0,0,12,0"/>
-                            <TextBlock x:Name="StatusTextBlock"
-                               Text="Prêt."
-                               Foreground="#475569"
-                               FontSize="12.5"
-                               VerticalAlignment="Center"/>
-                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center"/>
 
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                             <Button x:Name="ValidateButton"

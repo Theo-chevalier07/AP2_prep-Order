@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <None Remove="assets\icon.png" />
+    <None Remove="icon.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -19,6 +20,7 @@
 
   <ItemGroup>
     <Resource Include="assets\icon.png" />
+    <Resource Include="icon.png" />
   </ItemGroup>
 
 </Project>

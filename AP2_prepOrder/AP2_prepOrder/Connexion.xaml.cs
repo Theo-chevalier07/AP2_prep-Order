@@ -55,5 +55,10 @@ namespace AP2_prepOrder
                 tbErreur.Text = $"Erreur SQL {ex.Number}";
             }
         }
+
+        private void btn_quitter_Click(object sender, RoutedEventArgs e)
+        {
+            App.Current.Shutdown();
+        }
     }
 }

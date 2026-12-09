@@ -85,7 +85,7 @@
 
                     <Button x:Name="BtnUtilisateurs" Margin="0,0,12,0" Padding="6,4" Background="Transparent" BorderThickness="0" Click="BtnUtilisateurs_Click">
                         <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
-                            <Image Source="/Images/UtilisateurIcone.png" Width="22" Height="22" Margin="0,0,0,2"/>
+                            <Image Source="/Images/UtilisateurIconeOff.png" Width="22" Height="22" Margin="0,0,0,2"/>
                             <TextBlock Text="Utilisateurs" HorizontalAlignment="Center" FontSize="11"/>
                         </StackPanel>
                     </Button>
@@ -136,7 +136,7 @@
 
                     <Button x:Name="BtnStockageHauteur" Margin="0,0,12,0" Padding="6,4" Background="Transparent" BorderThickness="0" Click="BtnStockageHauteur_Click">
                         <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
-                            <Image Source="/StockageIcone.png" Width="22" Height="22" Margin="0,0,0,2"/>
+                            <Image Source="/Images/StockageIcone.png" Width="22" Height="22" Margin="0,0,0,2"/>
                             <TextBlock Text="Stockage hauteur" HorizontalAlignment="Center" FontSize="11"/>
                         </StackPanel>
                     </Button>

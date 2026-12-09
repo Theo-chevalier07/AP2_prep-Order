@@ -320,7 +320,22 @@ namespace AP2_prepOrder
             TxtNomUtilisateur.Text = "Utilisateur déconnecté";
             TxtRoleUtilisateur.Text = "Aucun rôle";
             MasquerTousLesElements();
-            MessageBox.Show("Vous avez été déconnecté.", "Déconnexion");
+           
+            Connexion PageConnexion = new Connexion();
+            if (Window.GetWindow(this) is Window fenetreParente)
+            {
+                fenetreParente.WindowState = WindowState.Maximized;
+                fenetreParente.Content = PageConnexion;
+            }
+            else if (Parent is Panel panelParent)
+            {
+                panelParent.Children.Clear();
+                panelParent.Children.Add(PageConnexion);
+            }
+            else if (Parent is ContentControl contentControlParent)
+            {
+                contentControlParent.Content = PageConnexion;
+            }
         }
 
         private void MenuQuitter_Click(object sender, RoutedEventArgs e)

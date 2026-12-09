@@ -9,7 +9,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="ConfStockage.png" />
     <None Remove="Images\assigner.png" />
     <None Remove="Images\ConfStockage.png" />
     <None Remove="Images\DeconectIcone.png" />
@@ -22,10 +21,10 @@
     <None Remove="Images\StockageIcone.png" />
     <None Remove="Images\Suivie.png" />
     <None Remove="Images\UtilisateurIcone.png" />
+    <None Remove="Images\UtilisateurIconeOff.png" />
     <None Remove="Images\VoirCommandes.png" />
     <None Remove="Images\VoirCommandesOff.png" />
     <None Remove="importerCSV.png" />
-    <None Remove="StockageIcone.png" />
     <None Remove="Suivie.png" />
     <None Remove="UtilisateurIcone.png" />
     <None Remove="VoirCommandes.png" />
@@ -37,7 +36,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="ConfStockage.png" />
     <Resource Include="Images\assigner.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
@@ -74,13 +72,15 @@
     <Resource Include="Images\UtilisateurIcone.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Images\UtilisateurIconeOff.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Images\VoirCommandes.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\VoirCommandesOff.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="StockageIcone.png" />
   </ItemGroup>
 
 </Project>

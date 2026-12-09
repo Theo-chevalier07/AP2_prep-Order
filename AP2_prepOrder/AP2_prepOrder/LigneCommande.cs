@@ -6,8 +6,8 @@ namespace AP2_prepOrder
 {
     public class LigneCommande
     {
-        private int id;
         private int preparationId;
+        private int produitId;
         private int ordrePicking;
         private string produit;
         private string emplacement;
@@ -30,15 +30,6 @@ namespace AP2_prepOrder
         }
 
         // --- Getters & Setters ----
-        public int GetId()
-        {
-            return this.id;
-        }
-
-        public void SetId(int id)
-        {
-            this.id = id;
-        }
 
         public int GetPreparationId()
         {
@@ -48,6 +39,16 @@ namespace AP2_prepOrder
         public void SetPreparationId(int preparationId)
         {
             this.preparationId = preparationId;
+        }
+
+        public int GetProduitId()
+        {
+            return this.produitId;
+        }
+
+        public void SetProduitId(int produitId)
+        {
+            this.produitId = produitId;
         }
 
         public int GetOrdrePicking()

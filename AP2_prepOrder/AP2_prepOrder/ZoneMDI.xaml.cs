@@ -267,7 +267,21 @@ namespace AP2_prepOrder
 
         private void BtnMesPreparations_Click(object sender, RoutedEventArgs e)
         {
-            OuvrirFenetreMdi("Mes préparations", new TextBlock { Text = "Écran : Préparations assignées", Margin = new Thickness(15) });
+            if (_utilisateurId <= 0)
+            {
+                MessageBox.Show("Utilisateur non connecté.");
+                return;
+            }
+
+            UtilisateurConnecte utilisateur = new UtilisateurConnecte(
+                _utilisateurId,
+                TxtNomUtilisateur.Text,
+                _role,
+                string.Empty
+            );
+
+            MesPreparations vueMesPreparations = new MesPreparations(utilisateur);
+            OuvrirFenetreMdi("Mes préparations", vueMesPreparations, 1120, 620);
         }
 
         private void BtnDetailPreparation_Click(object sender, RoutedEventArgs e)

@@ -1,12 +1,333 @@
 ﻿<UserControl x:Class="AP2_prepOrder.MesPreparations"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:AP2_prepOrder"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-            
+             d:DesignHeight="650" d:DesignWidth="1150"
+             Background="#F4F5F7"
+             FontFamily="Segoe UI">
+
+    <UserControl.Resources>
+        <Style x:Key="CardBorder" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E2E5E9"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="14"/>
+        </Style>
+
+        <Style x:Key="PrimaryRedButton" TargetType="Button">
+            <Setter Property="Background" Value="#C8102E"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#22252A"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="BorderBrush" Value="#D0D5DD"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Barre de filtres -->
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="260"/>
+                <ColumnDefinition Width="160"/>
+                <ColumnDefinition Width="130"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="txtRecherche"
+                     Grid.Column="0"
+                     Height="32"
+                     VerticalContentAlignment="Center"
+                     Padding="8,0"
+                     BorderBrush="#D0D5DD"
+                     ToolTip="Rechercher une préparation ou un magasin"
+                     TextChanged="Filtres_Changed"/>
+
+            <ComboBox x:Name="cbStatut"
+                      Grid.Column="1"
+                      Height="32"
+                      Margin="8,0,0,0"
+                      VerticalContentAlignment="Center"
+                      SelectionChanged="Filtres_Changed">
+                <ComboBoxItem Content="Tous les statuts" IsSelected="True"/>
+                <ComboBoxItem Content="En cours"/>
+                <ComboBoxItem Content="Assignée"/>
+                <ComboBoxItem Content="Terminée"/>
+            </ComboBox>
+
+            <DatePicker x:Name="dpDate"
+                        Grid.Column="2"
+                        Height="32"
+                        Margin="8,0,0,0"
+                        VerticalContentAlignment="Center"
+                        SelectedDateChanged="Filtres_Changed"/>
+
+            <TextBlock x:Name="txtInfoZone"
+                       Grid.Column="4"
+                       Text="Seules les préparations de votre zone sont affichées."
+                       Foreground="#667085"
+                       FontSize="12"
+                       VerticalAlignment="Center"
+                       Margin="0,0,12,0"/>
+
+            <Button x:Name="btnActualiser"
+                    Grid.Column="5"
+                    Content="Actualiser"
+                    Style="{StaticResource SecondaryButton}"
+                    Click="btnActualiser_Click"/>
+        </Grid>
+
+        <!-- Cartes indicateurs (KPI) -->
+        <Grid Grid.Row="1" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource CardBorder}" Margin="0,0,8,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="lblNbPreparations" Text="0" FontSize="24" FontWeight="Bold" Foreground="#101828" Margin="0,0,12,0"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Préparations" FontWeight="SemiBold" Foreground="#101828"/>
+                        <TextBlock Text="assignées aujourd'hui" FontSize="11" Foreground="#667085"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Style="{StaticResource CardBorder}" Margin="4,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="lblNbEnCours" Text="0" FontSize="24" FontWeight="Bold" Foreground="#D97706" Margin="0,0,12,0"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="En cours" FontWeight="SemiBold" Foreground="#101828"/>
+                        <TextBlock x:Name="lblNumeroEnCours" Text="Aucune" FontSize="11" Foreground="#667085"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource CardBorder}" Margin="4,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="lblNbADemarrer" Text="0" FontSize="24" FontWeight="Bold" Foreground="#1D4ED8" Margin="0,0,12,0"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="À démarrer" FontWeight="SemiBold" Foreground="#101828"/>
+                        <TextBlock Text="assignées, non commencées" FontSize="11" Foreground="#667085"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="3" Style="{StaticResource CardBorder}" Margin="8,0,0,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="lblLignesRestantes" Text="0" FontSize="24" FontWeight="Bold" Foreground="#101828" Margin="0,0,12,0"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Lignes restantes" FontWeight="SemiBold" Foreground="#101828"/>
+                        <TextBlock x:Name="lblTotalLignesInfo" Text="sur 0 lignes au total" FontSize="11" Foreground="#667085"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Zone principale -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2.1*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Colonne gauche : Tableau -->
+            <Border Grid.Column="0" Style="{StaticResource CardBorder}" Margin="0,0,10,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Text="Préparations assignées" FontSize="14" FontWeight="Bold" Foreground="#101828" VerticalAlignment="Center"/>
+                        <Border Background="#F2F4F7" CornerRadius="10" Padding="8,2" Margin="8,0,0,0">
+                            <TextBlock x:Name="lblBadgeTotal" Text="0" FontSize="12" FontWeight="SemiBold" Foreground="#344054"/>
+                        </Border>
+                    </StackPanel>
+
+                    <DataGrid x:Name="dgPreparations"
+                              Grid.Row="1"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              IsReadOnly="True"
+                              HeadersVisibility="Column"
+                              GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#EAECF0"
+                              BorderThickness="0"
+                              Background="White"
+                              RowHeight="52"
+                              SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Header="Préparation" Width="135">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel VerticalAlignment="Center" Margin="4,0">
+                                            <TextBlock Text="{Binding Numero}" FontWeight="Bold" Foreground="#101828"/>
+                                            <TextBlock Text="{Binding Magasin}" FontSize="11" Foreground="#667085"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTextColumn Header="Commande" Binding="{Binding Commande}" Width="120"/>
+                            <DataGridTextColumn Header="Lignes" Binding="{Binding TotalLignes}" Width="60"/>
+
+                            <DataGridTemplateColumn Header="Avancement" Width="125">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <ProgressBar Width="60" Height="6"
+                                                         Minimum="0"
+                                                         Maximum="{Binding TotalLignes}"
+                                                         Value="{Binding LignesTerminees}"
+                                                         Foreground="#16A34A"
+                                                         Background="#E5E7EB"/>
+                                            <TextBlock Text="{Binding AvancementTexte}" Margin="6,0,0,0" FontSize="12" Foreground="#344054"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTextColumn Header="Statut" Binding="{Binding Statut}" Width="105"/>
+
+                            <DataGridTemplateColumn Header="Action" Width="*">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="{Binding TexteBoutonAction}"
+                                                Tag="{Binding}"
+                                                Padding="10,4"
+                                                HorizontalAlignment="Right"
+                                                Margin="0,0,6,0"
+                                                Click="btnActionLigne_Click"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Border Grid.Row="2" BorderBrush="#EAECF0" BorderThickness="0,1,0,0" Padding="0,8,0,0" Margin="0,8,0,0">
+                        <TextBlock Text="Une préparation = une palette, pour un magasin et une zone. Terminez la préparation en cours avant d'en démarrer une autre."
+                                   FontSize="11"
+                                   Foreground="#667085"/>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Colonne droite : Préparation en cours + Ma zone -->
+            <StackPanel Grid.Column="1">
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock x:Name="lblTitreEnCours"
+                                   Text="Préparation en cours"
+                                   FontSize="14"
+                                   FontWeight="Bold"
+                                   Foreground="#101828"
+                                   Margin="0,0,0,8"/>
+
+                        <TextBlock x:Name="lblProchaineLigne"
+                                   Text="Aucune préparation en cours"
+                                   FontSize="12"
+                                   Foreground="#667085"
+                                   Margin="0,0,0,4"/>
+
+                        <TextBlock x:Name="lblProduitProchain"
+                                   Text="-"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   Foreground="#101828"
+                                   Margin="0,0,0,12"/>
+
+                        <Grid Margin="0,0,0,6">
+                            <TextBlock Text="Emplacement" Foreground="#667085" HorizontalAlignment="Left"/>
+                            <TextBlock x:Name="lblEmplacementProchain" Text="-" FontWeight="SemiBold" Foreground="#101828" HorizontalAlignment="Right"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,6">
+                            <TextBlock Text="À prélever" Foreground="#667085" HorizontalAlignment="Left"/>
+                            <TextBlock x:Name="lblQteAPrelever" Text="-" FontWeight="SemiBold" Foreground="#101828" HorizontalAlignment="Right"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,14">
+                            <TextBlock Text="Stock restant au picking" Foreground="#667085" HorizontalAlignment="Left"/>
+                            <TextBlock x:Name="lblStockPicking" Text="-" FontWeight="Bold" Foreground="#C8102E" HorizontalAlignment="Right"/>
+                        </Grid>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Button x:Name="btnOuvrirDetail"
+                                    Grid.Column="0"
+                                    Content="Ouvrir le détail"
+                                    Style="{StaticResource PrimaryRedButton}"
+                                    Margin="0,0,4,0"
+                                    Click="btnOuvrirDetail_Click"/>
+
+                            <Button x:Name="btnSignalerProbleme"
+                                    Grid.Column="1"
+                                    Content="Signaler un problème"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Margin="4,0,0,0"
+                                    Click="btnSignalerProbleme_Click"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBorder}">
+                    <StackPanel>
+                        <TextBlock Text="Ma zone"
+                                   FontSize="14"
+                                   FontWeight="Bold"
+                                   Foreground="#101828"
+                                   Margin="0,0,0,10"/>
+
+                        <Grid Margin="0,0,0,8">
+                            <TextBlock Text="Zone d'affectation" Foreground="#667085" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="lblZoneAffectation" Text="-" FontWeight="Bold" Foreground="#B45309" HorizontalAlignment="Right"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,10">
+                            <TextBlock Text="Plan de picking" Foreground="#667085" HorizontalAlignment="Left"/>
+                            <TextBlock x:Name="lblPlanPicking" Text="Allées 2 à 5 · Étage 0" FontWeight="SemiBold" Foreground="#101828" HorizontalAlignment="Right"/>
+                        </Grid>
+
+                        <Border BorderBrush="#EAECF0" BorderThickness="0,1,0,0" Padding="0,8,0,0">
+                            <TextBlock Text="Placez les produits lourds en bas de palette, puis les fragiles."
+                                       FontSize="11"
+                                       Foreground="#667085"
+                                       TextWrapping="Wrap"/>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
     </Grid>
 </UserControl>

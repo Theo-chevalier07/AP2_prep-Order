@@ -51,17 +51,18 @@ namespace AP2_prepOrder
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.Add("@PreparationId", SqlDbType.Int).Value = preparationId;
 
+            int ordrePicking = 1;
+
             using var reader = cmd.ExecuteReader();
             while (reader.Read())
             {
                 LigneCommande ligne = new LigneCommande();
-                ligne.SetId(reader.GetInt32(reader.GetOrdinal("Id")));
                 ligne.SetPreparationId(reader.GetInt32(reader.GetOrdinal("PreparationId")));
-                ligne.SetOrdrePicking(reader.GetInt32(reader.GetOrdinal("OrdrePicking")));
+                ligne.SetOrdrePicking(ordrePicking++);
                 ligne.SetProduit(reader.GetString(reader.GetOrdinal("Produit")));
                 ligne.SetEmplacement(reader.GetString(reader.GetOrdinal("Emplacement")));
                 ligne.SetQuantiteAPrelever(reader.GetInt32(reader.GetOrdinal("QuantiteAPrelever")));
-                ligne.SetQuantitePrelevee(reader.GetInt32(reader.GetOrdinal("QuantitePrelevee")));
+                ligne.SetQuantitePrelevee(reader.GetInt32(reader.GetOrdinal("QuantitePreleve")));
                 ligne.SetStockPickingRestant(reader.GetInt32(reader.GetOrdinal("StockPickingRestant")));
                 ligne.SetEtat(reader.GetString(reader.GetOrdinal("Etat")));
 
@@ -123,7 +124,7 @@ namespace AP2_prepOrder
             }
         }
 
-        public string SignalerProblemePicking(int ligneId, string motif)
+        public string SignalerProblemePicking(int prepId, int produitId, string motif)
         {
             try
             {
@@ -132,7 +133,8 @@ namespace AP2_prepOrder
 
                 using var cmd = new SqlCommand("prc_SignalerProblemePicking", conn);
                 cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.Add("@LigneId", SqlDbType.Int).Value = ligneId;
+                cmd.Parameters.Add("@PrepId", SqlDbType.Int).Value = prepId;
+                cmd.Parameters.Add("@ProduitId", SqlDbType.Int).Value = produitId;
                 cmd.Parameters.Add("@Motif", SqlDbType.VarChar, 255).Value = motif ?? string.Empty;
 
                 object resultat = cmd.ExecuteScalar();

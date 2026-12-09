@@ -5,56 +5,11 @@
              HorizontalAlignment="Stretch"
              VerticalAlignment="Stretch">
     <DockPanel>
-        <!-- 1. Barre de menu en haut -->
-        <Menu DockPanel.Dock="Top" Background="White" Padding="4,2">
-            <MenuItem Header="Fichier">
-                <MenuItem Header="Déconnexion" Click="BtnDeconnexion_Click"/>
-                <Separator/>
-                <MenuItem Header="Quitter" Click="MenuQuitter_Click"/>
-            </MenuItem>
-
-            <MenuItem x:Name="MenuCommandes" Header="Commandes">
-                <MenuItem x:Name="SubMenuImporterCsv" Header="Importer CSV" Click="BtnImporterCsv_Click"/>
-                <MenuItem Header="Commandes importées" Click="BtnCommandes_Click"/>
-                <MenuItem x:Name="SubMenuAssigner" Header="Assigner les préparateurs" Click="BtnAssigner_Click"/>
-                <MenuItem Header="Suivi des commandes en cours" Click="BtnSuivi_Click"/>
-            </MenuItem>
-
-            <MenuItem x:Name="MenuPreparations" Header="Préparations">
-                <MenuItem Header="Mes préparations" Click="BtnMesPreparations_Click"/>
-                <MenuItem Header="Détail préparation" Click="BtnDetailPreparation_Click"/>
-                <MenuItem Header="Statut préparation" Click="BtnStatutPreparation_Click"/>
-                <MenuItem Header="Notifier cariste" Click="BtnNotifierCariste_Click"/>
-            </MenuItem>
-
-            <MenuItem x:Name="MenuReappro" Header="Réapprovisionnement">
-                <MenuItem Header="Liste des demandes" Click="BtnDemandesReappro_Click"/>
-                <MenuItem Header="Confirmer stockage" Click="BtnConfirmerStockage_Click"/>
-            </MenuItem>
-
-            <MenuItem x:Name="MenuStockage" Header="Stockage">
-                <MenuItem Header="Stockage hauteur" Click="BtnStockageHauteur_Click"/>
-            </MenuItem>
-
-            <MenuItem x:Name="MenuUtilisateurs" Header="Utilisateurs">
-                <MenuItem Header="Gestion des utilisateurs" Click="BtnUtilisateurs_Click"/>
-            </MenuItem>
-
-            <MenuItem Header="Fenêtre">
-                <MenuItem Header="Fermer toutes les fenêtres" Click="MenuFermerTout_Click"/>
-            </MenuItem>
-
-            <MenuItem Header="Aide">
-                <MenuItem Header="À propos" Click="MenuAide_Click"/>
-            </MenuItem>
-        </Menu>
-
-        <!-- 2. Barre d'outils (boutons en StackPanel vertical : Image + TextBlock) -->
+        <!-- Barre d'outils unique avec icônes (sans barre de menu du haut) -->
         <Border DockPanel.Dock="Top" Background="#F8F9FA" BorderBrush="#1976D2" BorderThickness="0,1,0,2" Padding="8,4">
             <DockPanel LastChildFill="False">
-                <!-- Boutons à gauche -->
                 <WrapPanel Orientation="Horizontal" DockPanel.Dock="Left">
-                    <!-- Commandes / Responsable -->
+                    <!-- Responsable -->
                     <Button x:Name="BtnImporterCsv" Margin="0,0,12,0" Padding="6,4" Background="Transparent" BorderThickness="0" Click="BtnImporterCsv_Click">
                         <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
                             <Image Source="/Images/ImportCSVOff.png" Width="22" Height="22" Margin="0,0,0,2"/>
@@ -90,7 +45,7 @@
                         </StackPanel>
                     </Button>
 
-                    <!-- Préparations -->
+                    <!-- Préparateur -->
                     <Button x:Name="BtnMesPreparations" Margin="0,0,12,0" Padding="6,4" Background="Transparent" BorderThickness="0" Click="BtnMesPreparations_Click">
                         <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
                             <Image Source="/Images/VoirCommandesOff.png" Width="22" Height="22" Margin="0,0,0,2"/>
@@ -105,13 +60,6 @@
                         </StackPanel>
                     </Button>
 
-                    <Button x:Name="BtnStatutPreparation" Margin="0,0,12,0" Padding="6,4" Background="Transparent" BorderThickness="0" Click="BtnStatutPreparation_Click">
-                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
-                            <Image Source="/Images/StatutIcone.png" Width="22" Height="22" Margin="0,0,0,2"/>
-                            <TextBlock Text="Statut" HorizontalAlignment="Center" FontSize="11"/>
-                        </StackPanel>
-                    </Button>
-
                     <Button x:Name="BtnNotifierCariste" Margin="0,0,12,0" Padding="6,4" Background="Transparent" BorderThickness="0" Click="BtnNotifierCariste_Click">
                         <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
                             <Image Source="/Images/NotifierIcone.png" Width="22" Height="22" Margin="0,0,0,2"/>
@@ -119,7 +67,7 @@
                         </StackPanel>
                     </Button>
 
-                    <!-- Réapprovisionnement / Cariste -->
+                    <!-- Cariste / Réapprovisionnement -->
                     <Button x:Name="BtnDemandesReappro" Margin="0,0,12,0" Padding="6,4" Background="Transparent" BorderThickness="0" Click="BtnDemandesReappro_Click">
                         <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
                             <Image Source="/Images/VoirCommandesOff.png" Width="22" Height="22" Margin="0,0,0,2"/>
@@ -165,7 +113,7 @@
             </DockPanel>
         </Border>
 
-        <!-- 3. Zone centrale MDI + encart utilisateur en bas à droite -->
+        <!-- Zone centrale MDI + encart utilisateur en bas à droite -->
         <Grid>
             <Canvas x:Name="CanvaMDI" ClipToBounds="True"/>
             <Border HorizontalAlignment="Right"
@@ -188,7 +136,7 @@
                                FontSize="12"
                                Foreground="#555555"
                                Margin="0,2,0,4"/>
-                    <TextBlock Text="Le menu et la barre d'outils s'adaptent au rôle de l'utilisateur connecté."
+                    <TextBlock Text="La barre d'outils s'adapte au rôle de l'utilisateur connecté."
                                FontSize="11"
                                Foreground="#777777"
                                TextWrapping="Wrap"/>

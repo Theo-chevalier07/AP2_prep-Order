@@ -15,11 +15,12 @@ namespace AP2_prepOrder
         {
             InitializeComponent();
         }
+
         private async void btn_connexion_Click(object sender, RoutedEventArgs e)
         {
             try
             {
-                var user = await BDD.Authentification(tbIdentifiant.Text, tbMdp.Password);
+                UtilisateurConnecte? user = await BDD.Authentification(tbIdentifiant.Text, tbMdp.Password);
 
                 if (user is null)
                 {
@@ -27,32 +28,55 @@ namespace AP2_prepOrder
                     tbErreur.Text = "Identifiant ou mot de passe incorrect.";
                     return;
                 }
-                else
+
+                string nomComplet = $"{user.Prenom} {user.Nom}".Trim();
+
+                if (user.Role == "Responsable")
                 {
-                    if (user.Role == "Responsable")
-                    {
-                        MainWindow mainWindow = (MainWindow)Application.Current.MainWindow;
-                        mainWindow.MainContent.Content = new Responsable();
-                        return;
-                    }
-                    if (user.Role == "Préparateur")
-                    {
-                        MainWindow mainWindow = (MainWindow)Application.Current.MainWindow;
-                        mainWindow.MainContent.Content = new Preparateur();
-                        return;
-                    }
-                    if (user.Role == "Cariste")
-                    {
-                        MainWindow mainWindow = (MainWindow)Application.Current.MainWindow;
-                        mainWindow.MainContent.Content = new Cariste();
-                        return;
-                    }
+                    OuvrirMenuMdi(user.Id, nomComplet, "Responsable");
+                    return;
                 }
+
+                if (user.Role == "Préparateur" || user.Role == "Preparateur")
+                {
+                    OuvrirMenuMdi(user.Id, nomComplet, "Preparateur");
+                    return;
+                }
+
+                if (user.Role == "Cariste")
+                {
+                    OuvrirMenuMdi(user.Id, nomComplet, "Cariste");
+                    return;
+                }
+
+                tbErreur.Visibility = Visibility.Visible;
+                tbErreur.Text = $"Rôle non reconnu : {user.Role}";
             }
             catch (SqlException ex)
             {
                 tbErreur.Visibility = Visibility.Visible;
                 tbErreur.Text = $"Erreur SQL {ex.Number}";
+            }
+        }
+
+        private void OuvrirMenuMdi(int utilisateurId, string nomComplet, string role)
+        {
+            ZoneMDI menuMdi = new ZoneMDI();
+            menuMdi.InitialiserSession(utilisateurId, nomComplet, role);
+
+            if (Window.GetWindow(this) is Window fenetreParente)
+            {
+                fenetreParente.WindowState = WindowState.Maximized;
+                fenetreParente.Content = menuMdi;
+            }
+            else if (Parent is Panel panelParent)
+            {
+                panelParent.Children.Clear();
+                panelParent.Children.Add(menuMdi);
+            }
+            else if (Parent is ContentControl contentControlParent)
+            {
+                contentControlParent.Content = menuMdi;
             }
         }
     }

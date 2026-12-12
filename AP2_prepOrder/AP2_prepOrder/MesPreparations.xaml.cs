@@ -114,7 +114,6 @@ namespace AP2_prepOrder
 
                 pbPrepEnCours.Value = _preparationEnCours.GetLignesTerminees();
                 btnOuvrirDetailEnCours.IsEnabled = true;
-                btnSignalerProbleme.IsEnabled = true;
 
                 if (_prochaineLigne != null)
                 {
@@ -124,7 +123,7 @@ namespace AP2_prepOrder
                     lblEmplacementProchain.Text = _prochaineLigne.GetEmplacement();
                     lblQteAPrelever.Text = _prochaineLigne.GetQuantiteAPrelever() + " colis";
                     lblStockPicking.Text = _prochaineLigne.GetStockPickingRestant() + " colis";
-                    btnSignalerProbleme.Content = "Signaler (" + _prochaineLigne.GetProduit() + ")";
+
                 }
                 else
                 {
@@ -133,7 +132,6 @@ namespace AP2_prepOrder
                     lblEmplacementProchain.Text = "-";
                     lblQteAPrelever.Text = "-";
                     lblStockPicking.Text = "-";
-                    btnSignalerProbleme.Content = "Signaler un problème";
                 }
             }
             else
@@ -150,10 +148,8 @@ namespace AP2_prepOrder
                 lblEmplacementProchain.Text = "-";
                 lblQteAPrelever.Text = "-";
                 lblStockPicking.Text = "-";
-                btnSignalerProbleme.Content = "Signaler un problème";
 
                 btnOuvrirDetailEnCours.IsEnabled = false;
-                btnSignalerProbleme.IsEnabled = false;
             }
         }
 
@@ -469,33 +465,6 @@ namespace AP2_prepOrder
             else
             {
                 MessageBox.Show("Aucune préparation en cours.");
-            }
-        }
-
-        private void btnSignalerProbleme_Click(object sender, RoutedEventArgs e)
-        {
-            if (_preparationEnCours == null || _prochaineLigne == null)
-            {
-                MessageBox.Show("Aucune ligne active à signaler.");
-            }
-            else
-            {
-                string message = _repo.SignalerProblemePicking(
-                    _preparationEnCours.GetId(),
-                    _prochaineLigne.GetProduitId(),
-                    _utilisateur.Id
-                );
-
-                if (!string.IsNullOrWhiteSpace(message))
-                {
-                    MessageBox.Show(message);
-                }
-                else
-                {
-                    message = string.Empty;
-                }
-
-                ChargerDonnees();
             }
         }
 

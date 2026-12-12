@@ -154,18 +154,6 @@
                             BorderThickness="0"
                             Cursor="Hand"
                             Click="btnOuvrirDetailEnCours_Click"/>
-
-                    <Button x:Name="btnSignalerProbleme"
-                            Content="Signaler un problème"
-                            Height="34"
-                            Padding="14,0"
-                            Background="White"
-                            Foreground="#B45309"
-                            BorderBrush="#FCD34D"
-                            BorderThickness="1"
-                            FontWeight="SemiBold"
-                            Cursor="Hand"
-                            Click="btnSignalerProbleme_Click"/>
                 </StackPanel>
             </Grid>
         </Border>

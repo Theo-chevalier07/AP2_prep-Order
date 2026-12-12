@@ -1,4 +1,6 @@
-﻿using System.Windows;
+﻿using System;
+using System.Collections.Generic;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -9,6 +11,7 @@ namespace AP2_prepOrder
     {
         private int _utilisateurId;
         private string _role = string.Empty;
+        private PreparationRepository _repo = new PreparationRepository();
 
         private int _decalageX = 30;
         private int _decalageY = 30;
@@ -58,6 +61,10 @@ namespace AP2_prepOrder
                 BtnConfirmerStockage.Visibility = Visibility.Visible;
                 BtnStockageHauteur.Visibility = Visibility.Visible;
             }
+            else
+            {
+                BtnActualiser.Visibility = Visibility.Visible;
+            }
         }
 
         private void MasquerTousLesBoutons()
@@ -76,6 +83,93 @@ namespace AP2_prepOrder
             BtnConfirmerStockage.Visibility = Visibility.Collapsed;
             BtnStockageHauteur.Visibility = Visibility.Collapsed;
             BtnActualiser.Visibility = Visibility.Collapsed;
+        }
+
+        private UtilisateurConnecte? GetUtilisateurActif()
+        {
+            UtilisateurConnecte? utilisateur = null;
+
+            if (_utilisateurId <= 0)
+            {
+                MessageBox.Show("Utilisateur non connecté.");
+                utilisateur = null;
+            }
+            else
+            {
+                utilisateur = new UtilisateurConnecte(_utilisateurId, TxtNomUtilisateur.Text, _role, string.Empty);
+            }
+
+            return utilisateur;
+        }
+
+        private MesPreparations CreerVueMesPreparations(UtilisateurConnecte utilisateur)
+        {
+            MesPreparations vuePreparations = new MesPreparations(utilisateur);
+            vuePreparations.SetSurOuvertureDetail(new Action<Preparation>(delegate (Preparation prepSelectionnee)
+            {
+                OuvrirVueDetailPreparation(prepSelectionnee, utilisateur, vuePreparations);
+            }));
+
+            return vuePreparations;
+        }
+
+        private void OuvrirVueDetailPreparation(
+            Preparation preparation,
+            UtilisateurConnecte utilisateur,
+            MesPreparations? vueListeSource)
+        {
+            DetailPreparation vueDetail = new DetailPreparation(preparation, utilisateur);
+            vueDetail.SetSurRetour(new Action(delegate
+            {
+                if (vueListeSource != null)
+                {
+                    vueListeSource.ChargerDonnees();
+                }
+                else
+                {
+                    vueListeSource = null;
+                }
+
+                ActualiserFenetresMesPreparations();
+            }));
+
+            OuvrirFenetreMdi(
+                "Détails - " + preparation.GetNumero(),
+                vueDetail,
+                1100,
+                620
+            );
+        }
+
+        private void ActualiserFenetresMesPreparations()
+        {
+            int i = 0;
+            while (i < CanvaMDI.Children.Count)
+            {
+                if (CanvaMDI.Children[i] is Border fenetre && fenetre.Child is DockPanel conteneur)
+                {
+                    int j = 0;
+                    while (j < conteneur.Children.Count)
+                    {
+                        if (conteneur.Children[j] is MesPreparations vuePrep)
+                        {
+                            vuePrep.ChargerDonnees();
+                        }
+                        else
+                        {
+                            j = j;
+                        }
+
+                        j = j + 1;
+                    }
+                }
+                else
+                {
+                    i = i;
+                }
+
+                i = i + 1;
+            }
         }
 
         public void OuvrirFenetreMdi(string titre, UIElement contenu, double largeur = 720, double hauteur = 440)
@@ -143,33 +237,35 @@ namespace AP2_prepOrder
 
         private void MettreAJourDecalageCascade()
         {
-            _decalageX += 25;
-            _decalageY += 25;
+            _decalageX = _decalageX + 25;
+            _decalageY = _decalageY + 25;
 
             if (_decalageX > 180 || _decalageY > 150)
             {
                 _decalageX = 30;
                 _decalageY = 30;
             }
+            else
+            {
+                _decalageX = _decalageX + 0;
+            }
         }
 
         private void BtnFermerFenetre_Click(object sender, RoutedEventArgs e)
         {
-            Button? bouton = sender as Button;
-            Border? fenetre = bouton?.Tag as Border;
-
-            if (fenetre != null)
+            if ((sender as Button)?.Tag is Border fenetre)
             {
                 CanvaMDI.Children.Remove(fenetre);
+            }
+            else
+            {
+                sender = sender;
             }
         }
 
         private void BarreTitre_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            Border? barreTitre = sender as Border;
-            Border? fenetre = barreTitre?.Tag as Border;
-
-            if (barreTitre != null && fenetre != null)
+            if (sender is Border barreTitre && barreTitre.Tag is Border fenetre)
             {
                 _fenetreEnDeplacement = fenetre;
                 _pointClicDansFenetre = e.GetPosition(fenetre);
@@ -177,6 +273,10 @@ namespace AP2_prepOrder
 
                 CanvaMDI.Children.Remove(fenetre);
                 CanvaMDI.Children.Add(fenetre);
+            }
+            else
+            {
+                sender = sender;
             }
         }
 
@@ -188,12 +288,15 @@ namespace AP2_prepOrder
                 Canvas.SetLeft(_fenetreEnDeplacement, positionSouris.X - _pointClicDansFenetre.X);
                 Canvas.SetTop(_fenetreEnDeplacement, positionSouris.Y - _pointClicDansFenetre.Y);
             }
+            else
+            {
+                sender = sender;
+            }
         }
 
         private void BarreTitre_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
-            Border? barreTitre = sender as Border;
-            barreTitre?.ReleaseMouseCapture();
+            (sender as Border)?.ReleaseMouseCapture();
             _fenetreEnDeplacement = null;
         }
 
@@ -224,26 +327,55 @@ namespace AP2_prepOrder
 
         private void BtnMesPreparations_Click(object sender, RoutedEventArgs e)
         {
-            if (_utilisateurId <= 0)
+            UtilisateurConnecte? utilisateur = GetUtilisateurActif();
+
+            if (utilisateur == null)
             {
-                MessageBox.Show("Utilisateur non connecté.");
-                return;
+                utilisateur = null;
             }
-
-            UtilisateurConnecte utilisateur = new UtilisateurConnecte(
-                _utilisateurId,
-                TxtNomUtilisateur.Text,
-                _role,
-                string.Empty
-            );
-
-            MesPreparations vueMesPreparations = new MesPreparations(utilisateur);
-            OuvrirFenetreMdi("Mes préparations", vueMesPreparations, 1120, 620);
+            else
+            {
+                MesPreparations vuePreparations = CreerVueMesPreparations(utilisateur);
+                OuvrirFenetreMdi("Mes préparations", vuePreparations, 1120, 620);
+            }
         }
 
         private void BtnDetailPreparation_Click(object sender, RoutedEventArgs e)
         {
-            OuvrirFenetreMdi("Détails de la préparation", new TextBlock { Text = "Écran : Produits à prélever et consignes", Margin = new Thickness(15) });
+            UtilisateurConnecte? utilisateur = GetUtilisateurActif();
+
+            if (utilisateur == null)
+            {
+                utilisateur = null;
+            }
+            else
+            {
+                List<Preparation> preparations = _repo.GetPreparations(_utilisateurId);
+                Preparation? preparationEnCours = null;
+                bool trouve = false;
+
+                foreach (Preparation p in preparations)
+                {
+                    if (trouve == false && (p.GetStatut() == "En cours" || p.GetStatut() == "Problème signalé"))
+                    {
+                        preparationEnCours = p;
+                        trouve = true;
+                    }
+                    else
+                    {
+                        trouve = trouve;
+                    }
+                }
+
+                if (preparationEnCours == null)
+                {
+                    MessageBox.Show("Aucune préparation en cours pour le moment.");
+                }
+                else
+                {
+                    OuvrirVueDetailPreparation(preparationEnCours, utilisateur, null);
+                }
+            }
         }
 
         private void BtnNotifierCariste_Click(object sender, RoutedEventArgs e)
@@ -268,6 +400,7 @@ namespace AP2_prepOrder
 
         private void BtnActualiser_Click(object sender, RoutedEventArgs e)
         {
+            ActualiserFenetresMesPreparations();
             MessageBox.Show("Données actualisées.", "Actualisation");
         }
 
@@ -280,20 +413,24 @@ namespace AP2_prepOrder
             TxtRoleUtilisateur.Text = "Aucun rôle";
             MasquerTousLesBoutons();
 
-            Connexion PageConnexion = new Connexion();
+            Connexion pageConnexion = new Connexion();
             if (Window.GetWindow(this) is Window fenetreParente)
             {
                 fenetreParente.WindowState = WindowState.Maximized;
-                fenetreParente.Content = PageConnexion;
+                fenetreParente.Content = pageConnexion;
             }
             else if (Parent is Panel panelParent)
             {
                 panelParent.Children.Clear();
-                panelParent.Children.Add(PageConnexion);
+                panelParent.Children.Add(pageConnexion);
             }
             else if (Parent is ContentControl contentControlParent)
             {
-                contentControlParent.Content = PageConnexion;
+                contentControlParent.Content = pageConnexion;
+            }
+            else
+            {
+                pageConnexion = pageConnexion;
             }
         }
     }

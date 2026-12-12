@@ -37,9 +37,10 @@ namespace AP2_prepOrder
                 liste.Add(prep);
             }
 
+            reader.Close();
+
             return liste;
         }
-
         public List<LigneCommande> GetLignesPreparation(int preparationId)
         {
             List<LigneCommande> lignes = new List<LigneCommande>();
@@ -58,7 +59,8 @@ namespace AP2_prepOrder
             {
                 LigneCommande ligne = new LigneCommande();
                 ligne.SetPreparationId(reader.GetInt32(reader.GetOrdinal("PreparationId")));
-                ligne.SetOrdrePicking(ordrePicking++);
+                ligne.SetProduitId(reader.GetInt32(reader.GetOrdinal("ProduitId")));
+                ligne.SetOrdrePicking(ordrePicking);
                 ligne.SetProduit(reader.GetString(reader.GetOrdinal("Produit")));
                 ligne.SetEmplacement(reader.GetString(reader.GetOrdinal("Emplacement")));
                 ligne.SetQuantiteAPrelever(reader.GetInt32(reader.GetOrdinal("QuantiteAPrelever")));
@@ -67,11 +69,13 @@ namespace AP2_prepOrder
                 ligne.SetEtat(reader.GetString(reader.GetOrdinal("Etat")));
 
                 lignes.Add(ligne);
+                ordrePicking = ordrePicking + 1;
             }
+
+            reader.Close();
 
             return lignes;
         }
-
         public string DemarrerPreparation(int preparationId, int preparateurId)
         {
             try
@@ -98,7 +102,7 @@ namespace AP2_prepOrder
             }
         }
 
-        public string ValiderPrelevementLigne(int ligneId, int quantitePrelevee)
+        public string ValiderPrelevementLigne(int preparationId, int produitId, int quantitePrelevee)
         {
             try
             {
@@ -107,8 +111,9 @@ namespace AP2_prepOrder
 
                 using var cmd = new SqlCommand("prc_ValiderPrelevementLigne", conn);
                 cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.Add("@LigneId", SqlDbType.Int).Value = ligneId;
-                cmd.Parameters.Add("@QuantitePrelevee", SqlDbType.Int).Value = quantitePrelevee;
+                cmd.Parameters.Add("@qtePrelevee", SqlDbType.Int).Value = quantitePrelevee;
+                cmd.Parameters.Add("@PreparationId", SqlDbType.Int).Value = preparationId;
+                cmd.Parameters.Add("@ProduitId", SqlDbType.Int).Value = produitId;
 
                 object resultat = cmd.ExecuteScalar();
                 if (resultat != null)
@@ -176,16 +181,17 @@ namespace AP2_prepOrder
             }
         }
 
-        public string DemanderReapprovisionnement(int ligneId, int preparateurId)
+        public string SignalerProblemePicking(int preparationId, int produitId, int preparateurId)
         {
             try
             {
                 using var conn = _bdd.GetConnection();
                 conn.Open();
 
-                using var cmd = new SqlCommand("prc_ReapprovisionnerPicking", conn);
+                using var cmd = new SqlCommand("prc_SignalerProblemePicking", conn);
                 cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.Add("@LigneId", SqlDbType.Int).Value = ligneId;
+                cmd.Parameters.Add("@PreparationId", SqlDbType.Int).Value = preparationId;
+                cmd.Parameters.Add("@ProduitId", SqlDbType.Int).Value = produitId;
                 cmd.Parameters.Add("@PreparateurId", SqlDbType.Int).Value = preparateurId;
 
                 object resultat = cmd.ExecuteScalar();
@@ -194,7 +200,7 @@ namespace AP2_prepOrder
                     return resultat.ToString() ?? string.Empty;
                 }
 
-                return "Demande de réapprovisionnement enregistrée.";
+                return "Problème de picking signalé.";
             }
             catch (SqlException ex)
             {

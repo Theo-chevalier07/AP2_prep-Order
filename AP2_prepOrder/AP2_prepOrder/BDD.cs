@@ -12,6 +12,11 @@ namespace AP2_prepOrder
         private const string ConnectionString =
         @"Server=localhost;Database=preporder;Trusted_Connection=True;TrustServerCertificate=True;";
 
+        public SqlConnection GetConnection()
+        {
+            return new SqlConnection(ConnectionString);
+        }
+
         public async Task<UtilisateurConnecte?> Authentification(string identifiant, string motDePasse)
         {
             const string sql = @"SELECT Id, prenom, nom, role, motdepasse
@@ -38,6 +43,8 @@ namespace AP2_prepOrder
                 reader.GetString(reader.GetOrdinal("nom")),
                 reader.GetString(reader.GetOrdinal("role")));
         }
+
+
         public async Task<List<Demande>> RecupererDemandes()
         {
 

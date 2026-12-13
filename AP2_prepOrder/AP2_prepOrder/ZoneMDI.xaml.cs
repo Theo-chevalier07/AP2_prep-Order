@@ -35,6 +35,7 @@ namespace AP2_prepOrder
             ConfigurerAffichageSelonRole();
         }
 
+        // Affiche uniquement les boutons du menu correspondant au rôle de l'utilisateur connecté
         private void ConfigurerAffichageSelonRole()
         {
             MasquerTousLesBoutons();
@@ -92,7 +93,6 @@ namespace AP2_prepOrder
             if (_utilisateurId <= 0)
             {
                 MessageBox.Show("Utilisateur non connecté.");
-                utilisateur = null;
             }
             else
             {
@@ -112,7 +112,7 @@ namespace AP2_prepOrder
 
             return vuePreparations;
         }
-
+        // Actualise automatiquement la liste des préparations quand on revient du détail
         private void OuvrirVueDetailPreparation(
             Preparation preparation,
             UtilisateurConnecte utilisateur,
@@ -124,10 +124,6 @@ namespace AP2_prepOrder
                 if (vueListeSource != null)
                 {
                     vueListeSource.ChargerDonnees();
-                }
-                else
-                {
-                    vueListeSource = null;
                 }
 
                 ActualiserFenetresMesPreparations();
@@ -155,23 +151,15 @@ namespace AP2_prepOrder
                         {
                             vuePrep.ChargerDonnees();
                         }
-                        else
-                        {
-                            j = j;
-                        }
 
                         j = j + 1;
                     }
-                }
-                else
-                {
-                    i = i;
                 }
 
                 i = i + 1;
             }
         }
-
+        // Crée une sous-fenêtre déplaçable avec sa barre de titre et son bouton de fermeture dans le Canvas MDI
         public void OuvrirFenetreMdi(string titre, UIElement contenu, double largeur = 720, double hauteur = 440)
         {
             Border fenetre = new Border
@@ -245,10 +233,6 @@ namespace AP2_prepOrder
                 _decalageX = 30;
                 _decalageY = 30;
             }
-            else
-            {
-                _decalageX = _decalageX + 0;
-            }
         }
 
         private void BtnFermerFenetre_Click(object sender, RoutedEventArgs e)
@@ -257,12 +241,8 @@ namespace AP2_prepOrder
             {
                 CanvaMDI.Children.Remove(fenetre);
             }
-            else
-            {
-                sender = sender;
-            }
         }
-
+        // Capture la souris pour déplacer la fenêtre et la repasse au premier plan
         private void BarreTitre_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             if (sender is Border barreTitre && barreTitre.Tag is Border fenetre)
@@ -274,10 +254,6 @@ namespace AP2_prepOrder
                 CanvaMDI.Children.Remove(fenetre);
                 CanvaMDI.Children.Add(fenetre);
             }
-            else
-            {
-                sender = sender;
-            }
         }
 
         private void BarreTitre_MouseMove(object sender, MouseEventArgs e)
@@ -287,10 +263,6 @@ namespace AP2_prepOrder
                 Point positionSouris = e.GetPosition(CanvaMDI);
                 Canvas.SetLeft(_fenetreEnDeplacement, positionSouris.X - _pointClicDansFenetre.X);
                 Canvas.SetTop(_fenetreEnDeplacement, positionSouris.Y - _pointClicDansFenetre.Y);
-            }
-            else
-            {
-                sender = sender;
             }
         }
 
@@ -329,11 +301,7 @@ namespace AP2_prepOrder
         {
             UtilisateurConnecte? utilisateur = GetUtilisateurActif();
 
-            if (utilisateur == null)
-            {
-                utilisateur = null;
-            }
-            else
+            if (utilisateur != null)
             {
                 MesPreparations vuePreparations = CreerVueMesPreparations(utilisateur);
                 OuvrirFenetreMdi("Mes préparations", vuePreparations, 1120, 620);
@@ -344,11 +312,7 @@ namespace AP2_prepOrder
         {
             UtilisateurConnecte? utilisateur = GetUtilisateurActif();
 
-            if (utilisateur == null)
-            {
-                utilisateur = null;
-            }
-            else
+            if (utilisateur != null)
             {
                 List<Preparation> preparations = _repo.GetPreparations(_utilisateurId);
                 Preparation? preparationEnCours = null;
@@ -360,10 +324,6 @@ namespace AP2_prepOrder
                     {
                         preparationEnCours = p;
                         trouve = true;
-                    }
-                    else
-                    {
-                        trouve = trouve;
                     }
                 }
 
@@ -427,10 +387,6 @@ namespace AP2_prepOrder
             else if (Parent is ContentControl contentControlParent)
             {
                 contentControlParent.Content = pageConnexion;
-            }
-            else
-            {
-                pageConnexion = pageConnexion;
             }
         }
     }

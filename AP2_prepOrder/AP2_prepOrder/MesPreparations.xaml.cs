@@ -59,10 +59,6 @@ namespace AP2_prepOrder
                 {
                     _preparationEnCours = prep;
                 }
-                else
-                {
-                    _preparationEnCours = _preparationEnCours;
-                }
 
                 i = i + 1;
             }
@@ -77,17 +73,9 @@ namespace AP2_prepOrder
                     {
                         _prochaineLigne = lignes[j];
                     }
-                    else
-                    {
-                        _prochaineLigne = _prochaineLigne;
-                    }
 
                     j = j + 1;
                 }
-            }
-            else
-            {
-                _prochaineLigne = null;
             }
 
             MettreAJourPanneauEnCours();
@@ -123,7 +111,6 @@ namespace AP2_prepOrder
                     lblEmplacementProchain.Text = _prochaineLigne.GetEmplacement();
                     lblQteAPrelever.Text = _prochaineLigne.GetQuantiteAPrelever() + " colis";
                     lblStockPicking.Text = _prochaineLigne.GetStockPickingRestant() + " colis";
-
                 }
                 else
                 {
@@ -162,10 +149,6 @@ namespace AP2_prepOrder
             {
                 statutFiltre = itemSelectionne.Content.ToString() ?? "Tous les statuts";
             }
-            else
-            {
-                statutFiltre = "Tous les statuts";
-            }
 
             List<Preparation> filtrees = new List<Preparation>();
             int i = 0;
@@ -178,10 +161,6 @@ namespace AP2_prepOrder
                 if (statutFiltre == "Tous les statuts" || prep.GetStatut() == statutFiltre)
                 {
                     correspondStatut = true;
-                }
-                else
-                {
-                    correspondStatut = false;
                 }
 
                 bool correspondRecherche = false;
@@ -197,18 +176,10 @@ namespace AP2_prepOrder
                 {
                     correspondRecherche = true;
                 }
-                else
-                {
-                    correspondRecherche = false;
-                }
 
                 if (correspondStatut && correspondRecherche)
                 {
                     filtrees.Add(prep);
-                }
-                else
-                {
-                    filtrees = filtrees;
                 }
 
                 i = i + 1;
@@ -245,19 +216,11 @@ namespace AP2_prepOrder
                 {
                     tbPrep.Text = prep.GetNumero();
                 }
-                else
-                {
-                    tbPrep = null;
-                }
 
                 TextBlock? tbCmd = TrouverPremierEnfant<TextBlock>(dgPreparations.Columns[1].GetCellContent(row));
                 if (tbCmd != null)
                 {
                     tbCmd.Text = prep.GetCommande();
-                }
-                else
-                {
-                    tbCmd = null;
                 }
 
                 TextBlock? tbMag = TrouverPremierEnfant<TextBlock>(dgPreparations.Columns[2].GetCellContent(row));
@@ -265,19 +228,11 @@ namespace AP2_prepOrder
                 {
                     tbMag.Text = prep.GetMagasin();
                 }
-                else
-                {
-                    tbMag = null;
-                }
 
                 TextBlock? tbZone = TrouverPremierEnfant<TextBlock>(dgPreparations.Columns[3].GetCellContent(row));
                 if (tbZone != null)
                 {
                     tbZone.Text = prep.GetZone();
-                }
-                else
-                {
-                    tbZone = null;
                 }
 
                 DependencyObject? contenuAvancement = dgPreparations.Columns[4].GetCellContent(row);
@@ -287,10 +242,6 @@ namespace AP2_prepOrder
                 if (tbAvancement != null)
                 {
                     tbAvancement.Text = prep.GetLignesTerminees() + " / " + prep.GetTotalLignes() + " lignes";
-                }
-                else
-                {
-                    tbAvancement = null;
                 }
 
                 if (pbLigne != null)
@@ -306,10 +257,6 @@ namespace AP2_prepOrder
 
                     pbLigne.Value = prep.GetLignesTerminees();
                 }
-                else
-                {
-                    pbLigne = null;
-                }
 
                 DependencyObject? contenuStatut = dgPreparations.Columns[5].GetCellContent(row);
                 Border? bdStatut = TrouverPremierEnfant<Border>(contenuStatut);
@@ -318,10 +265,6 @@ namespace AP2_prepOrder
                 if (tbStatut != null)
                 {
                     tbStatut.Text = "• " + prep.GetStatut();
-                }
-                else
-                {
-                    tbStatut = null;
                 }
 
                 if (bdStatut != null && tbStatut != null)
@@ -347,10 +290,6 @@ namespace AP2_prepOrder
                         tbStatut.Foreground = new SolidColorBrush(Color.FromRgb(29, 78, 216));
                     }
                 }
-                else
-                {
-                    bdStatut = bdStatut;
-                }
 
                 Button? btnAction = TrouverPremierEnfant<Button>(dgPreparations.Columns[6].GetCellContent(row));
                 if (btnAction != null)
@@ -369,14 +308,6 @@ namespace AP2_prepOrder
                         btnAction.Content = "Continuer";
                     }
                 }
-                else
-                {
-                    btnAction = null;
-                }
-            }
-            else
-            {
-                row = row;
             }
         }
 
@@ -403,10 +334,6 @@ namespace AP2_prepOrder
                     }
                 }
             }
-            else
-            {
-                resultat = null;
-            }
 
             return resultat;
         }
@@ -429,10 +356,6 @@ namespace AP2_prepOrder
                     {
                         MessageBox.Show(message);
                     }
-                    else
-                    {
-                        message = string.Empty;
-                    }
 
                     prep.SetStatut("En cours");
                     ChargerDonnees();
@@ -449,10 +372,6 @@ namespace AP2_prepOrder
             if (dgPreparations.SelectedItem is Preparation prep)
             {
                 OuvrirDetail(prep);
-            }
-            else
-            {
-                e.Handled = false;
             }
         }
 
@@ -483,10 +402,6 @@ namespace AP2_prepOrder
             if (IsLoaded)
             {
                 AppliquerFiltres();
-            }
-            else
-            {
-                e.Handled = false;
             }
         }
 

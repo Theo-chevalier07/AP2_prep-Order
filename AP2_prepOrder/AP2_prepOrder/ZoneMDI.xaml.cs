@@ -1,4 +1,6 @@
-﻿using System.Windows;
+﻿using System;
+using System.Collections.Generic;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -7,15 +9,13 @@ namespace AP2_prepOrder
 {
     public partial class ZoneMDI : UserControl
     {
-        // Informations de l'utilisateur connecté
         private int _utilisateurId;
         private string _role = string.Empty;
+        private PreparationRepository _repo = new PreparationRepository();
 
-        // Décalage pour éviter que les fenêtres internes se superposent exactement au même endroit
         private int _decalageX = 30;
         private int _decalageY = 30;
 
-        // Variables utilisées pour déplacer une fenêtre interne à la souris
         private Border? _fenetreEnDeplacement;
         private Point _pointClicDansFenetre;
 
@@ -24,9 +24,6 @@ namespace AP2_prepOrder
             InitializeComponent();
         }
 
-        /// <summary>
-        /// Initialise l'écran avec l'utilisateur connecté et adapte l'interface à son rôle.
-        /// </summary>
         public void InitialiserSession(int utilisateurId, string nomComplet, string role)
         {
             _utilisateurId = utilisateurId;
@@ -38,23 +35,15 @@ namespace AP2_prepOrder
             ConfigurerAffichageSelonRole();
         }
 
-        /// <summary>
-        /// Masque tous les boutons/menus puis affiche uniquement ceux autorisés pour le rôle.
-        /// </summary>
+        // Affiche uniquement les boutons du menu correspondant au rôle de l'utilisateur connecté
         private void ConfigurerAffichageSelonRole()
         {
-            MasquerTousLesElements();
-
-            // Le bouton Actualiser reste disponible pour tous les rôles connectés
+            MasquerTousLesBoutons();
             BtnActualiser.Visibility = Visibility.Visible;
+            BtnDeconnexion.Visibility = Visibility.Visible;
 
             if (_role == "Responsable")
             {
-                MenuCommandes.Visibility = Visibility.Visible;
-                SubMenuImporterCsv.Visibility = Visibility.Visible;
-                SubMenuAssigner.Visibility = Visibility.Visible;
-                MenuUtilisateurs.Visibility = Visibility.Visible;
-
                 BtnImporterCsv.Visibility = Visibility.Visible;
                 BtnCommandes.Visibility = Visibility.Visible;
                 BtnAssigner.Visibility = Visibility.Visible;
@@ -63,37 +52,24 @@ namespace AP2_prepOrder
             }
             else if (_role == "Preparateur")
             {
-                MenuPreparations.Visibility = Visibility.Visible;
-                MenuReappro.Visibility = Visibility.Visible;
-
                 BtnMesPreparations.Visibility = Visibility.Visible;
                 BtnDetailPreparation.Visibility = Visibility.Visible;
-                BtnStatutPreparation.Visibility = Visibility.Visible;
                 BtnNotifierCariste.Visibility = Visibility.Visible;
             }
             else if (_role == "Cariste")
             {
-                MenuReappro.Visibility = Visibility.Visible;
-                MenuStockage.Visibility = Visibility.Visible;
-
                 BtnDemandesReappro.Visibility = Visibility.Visible;
                 BtnConfirmerStockage.Visibility = Visibility.Visible;
                 BtnStockageHauteur.Visibility = Visibility.Visible;
             }
+            else
+            {
+                BtnActualiser.Visibility = Visibility.Visible;
+            }
         }
 
-        private void MasquerTousLesElements()
+        private void MasquerTousLesBoutons()
         {
-            // Menus du haut
-            MenuCommandes.Visibility = Visibility.Collapsed;
-            MenuPreparations.Visibility = Visibility.Collapsed;
-            MenuReappro.Visibility = Visibility.Collapsed;
-            MenuStockage.Visibility = Visibility.Collapsed;
-            MenuUtilisateurs.Visibility = Visibility.Collapsed;
-            SubMenuImporterCsv.Visibility = Visibility.Collapsed;
-            SubMenuAssigner.Visibility = Visibility.Collapsed;
-
-            // Boutons de la barre d'outils
             BtnImporterCsv.Visibility = Visibility.Collapsed;
             BtnCommandes.Visibility = Visibility.Collapsed;
             BtnAssigner.Visibility = Visibility.Collapsed;
@@ -102,7 +78,6 @@ namespace AP2_prepOrder
 
             BtnMesPreparations.Visibility = Visibility.Collapsed;
             BtnDetailPreparation.Visibility = Visibility.Collapsed;
-            BtnStatutPreparation.Visibility = Visibility.Collapsed;
             BtnNotifierCariste.Visibility = Visibility.Collapsed;
 
             BtnDemandesReappro.Visibility = Visibility.Collapsed;
@@ -111,12 +86,82 @@ namespace AP2_prepOrder
             BtnActualiser.Visibility = Visibility.Collapsed;
         }
 
-        /// <summary>
-        /// Crée et affiche une fenêtre interne déplaçable dans la zone MDI.
-        /// </summary>
+        private UtilisateurConnecte? GetUtilisateurActif()
+        {
+            UtilisateurConnecte? utilisateur = null;
+
+            if (_utilisateurId <= 0)
+            {
+                MessageBox.Show("Utilisateur non connecté.");
+            }
+            else
+            {
+                utilisateur = new UtilisateurConnecte(_utilisateurId, TxtNomUtilisateur.Text, _role, string.Empty);
+            }
+
+            return utilisateur;
+        }
+
+        private MesPreparations CreerVueMesPreparations(UtilisateurConnecte utilisateur)
+        {
+            MesPreparations vuePreparations = new MesPreparations(utilisateur);
+            vuePreparations.SetSurOuvertureDetail(new Action<Preparation>(delegate (Preparation prepSelectionnee)
+            {
+                OuvrirVueDetailPreparation(prepSelectionnee, utilisateur, vuePreparations);
+            }));
+
+            return vuePreparations;
+        }
+        // Actualise automatiquement la liste des préparations quand on revient du détail
+        private void OuvrirVueDetailPreparation(
+            Preparation preparation,
+            UtilisateurConnecte utilisateur,
+            MesPreparations? vueListeSource)
+        {
+            DetailPreparation vueDetail = new DetailPreparation(preparation, utilisateur);
+            vueDetail.SetSurRetour(new Action(delegate
+            {
+                if (vueListeSource != null)
+                {
+                    vueListeSource.ChargerDonnees();
+                }
+
+                ActualiserFenetresMesPreparations();
+            }));
+
+            OuvrirFenetreMdi(
+                "Détails - " + preparation.GetNumero(),
+                vueDetail,
+                1100,
+                620
+            );
+        }
+
+        private void ActualiserFenetresMesPreparations()
+        {
+            int i = 0;
+            while (i < CanvaMDI.Children.Count)
+            {
+                if (CanvaMDI.Children[i] is Border fenetre && fenetre.Child is DockPanel conteneur)
+                {
+                    int j = 0;
+                    while (j < conteneur.Children.Count)
+                    {
+                        if (conteneur.Children[j] is MesPreparations vuePrep)
+                        {
+                            vuePrep.ChargerDonnees();
+                        }
+
+                        j = j + 1;
+                    }
+                }
+
+                i = i + 1;
+            }
+        }
+        // Crée une sous-fenêtre déplaçable avec sa barre de titre et son bouton de fermeture dans le Canvas MDI
         public void OuvrirFenetreMdi(string titre, UIElement contenu, double largeur = 720, double hauteur = 440)
         {
-            // 1. Cadre de la fenêtre interne
             Border fenetre = new Border
             {
                 Width = largeur,
@@ -128,7 +173,6 @@ namespace AP2_prepOrder
 
             DockPanel conteneurPrincipal = new DockPanel();
 
-            // 2. Barre de titre (permet de déplacer la fenêtre et de la fermer)
             Border barreTitre = new Border
             {
                 Background = new SolidColorBrush(Color.FromRgb(235, 235, 230)),
@@ -164,12 +208,10 @@ namespace AP2_prepOrder
             zoneTitre.Children.Add(txtTitre);
             barreTitre.Child = zoneTitre;
 
-            // Événements pour déplacer la fenêtre au clic + glisser
             barreTitre.MouseLeftButtonDown += BarreTitre_MouseLeftButtonDown;
             barreTitre.MouseMove += BarreTitre_MouseMove;
             barreTitre.MouseLeftButtonUp += BarreTitre_MouseLeftButtonUp;
 
-            // 3. Assemblage de la fenêtre et ajout dans CanvaMDI
             conteneurPrincipal.Children.Add(barreTitre);
             conteneurPrincipal.Children.Add(contenu);
             fenetre.Child = conteneurPrincipal;
@@ -183,8 +225,8 @@ namespace AP2_prepOrder
 
         private void MettreAJourDecalageCascade()
         {
-            _decalageX += 25;
-            _decalageY += 25;
+            _decalageX = _decalageX + 25;
+            _decalageY = _decalageY + 25;
 
             if (_decalageX > 180 || _decalageY > 150)
             {
@@ -195,27 +237,20 @@ namespace AP2_prepOrder
 
         private void BtnFermerFenetre_Click(object sender, RoutedEventArgs e)
         {
-            Button? bouton = sender as Button;
-            Border? fenetre = bouton?.Tag as Border;
-
-            if (fenetre != null)
+            if ((sender as Button)?.Tag is Border fenetre)
             {
                 CanvaMDI.Children.Remove(fenetre);
             }
         }
-
+        // Capture la souris pour déplacer la fenêtre et la repasse au premier plan
         private void BarreTitre_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            Border? barreTitre = sender as Border;
-            Border? fenetre = barreTitre?.Tag as Border;
-
-            if (barreTitre != null && fenetre != null)
+            if (sender is Border barreTitre && barreTitre.Tag is Border fenetre)
             {
                 _fenetreEnDeplacement = fenetre;
                 _pointClicDansFenetre = e.GetPosition(fenetre);
                 barreTitre.CaptureMouse();
 
-                // Fait passer la fenêtre cliquée au premier plan
                 CanvaMDI.Children.Remove(fenetre);
                 CanvaMDI.Children.Add(fenetre);
             }
@@ -233,12 +268,9 @@ namespace AP2_prepOrder
 
         private void BarreTitre_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
-            Border? barreTitre = sender as Border;
-            barreTitre?.ReleaseMouseCapture();
+            (sender as Border)?.ReleaseMouseCapture();
             _fenetreEnDeplacement = null;
         }
-
-        // --- Événements des menus et boutons ---
 
         private void BtnImporterCsv_Click(object sender, RoutedEventArgs e)
         {
@@ -267,17 +299,43 @@ namespace AP2_prepOrder
 
         private void BtnMesPreparations_Click(object sender, RoutedEventArgs e)
         {
-            OuvrirFenetreMdi("Mes préparations", new TextBlock { Text = "Écran : Préparations assignées", Margin = new Thickness(15) });
+            UtilisateurConnecte? utilisateur = GetUtilisateurActif();
+
+            if (utilisateur != null)
+            {
+                MesPreparations vuePreparations = CreerVueMesPreparations(utilisateur);
+                OuvrirFenetreMdi("Mes préparations", vuePreparations, 1120, 620);
+            }
         }
 
         private void BtnDetailPreparation_Click(object sender, RoutedEventArgs e)
         {
-            OuvrirFenetreMdi("Détails de la préparation", new TextBlock { Text = "Écran : Produits à prélever et consignes", Margin = new Thickness(15) });
-        }
+            UtilisateurConnecte? utilisateur = GetUtilisateurActif();
 
-        private void BtnStatutPreparation_Click(object sender, RoutedEventArgs e)
-        {
-            OuvrirFenetreMdi("Statut de la préparation", new TextBlock { Text = "Écran : Statut de la préparation", Margin = new Thickness(15) });
+            if (utilisateur != null)
+            {
+                List<Preparation> preparations = _repo.GetPreparations(_utilisateurId);
+                Preparation? preparationEnCours = null;
+                bool trouve = false;
+
+                foreach (Preparation p in preparations)
+                {
+                    if (trouve == false && (p.GetStatut() == "En cours" || p.GetStatut() == "Problème signalé"))
+                    {
+                        preparationEnCours = p;
+                        trouve = true;
+                    }
+                }
+
+                if (preparationEnCours == null)
+                {
+                    MessageBox.Show("Aucune préparation en cours pour le moment.");
+                }
+                else
+                {
+                    OuvrirVueDetailPreparation(preparationEnCours, utilisateur, null);
+                }
+            }
         }
 
         private void BtnNotifierCariste_Click(object sender, RoutedEventArgs e)
@@ -302,14 +360,8 @@ namespace AP2_prepOrder
 
         private void BtnActualiser_Click(object sender, RoutedEventArgs e)
         {
+            ActualiserFenetresMesPreparations();
             MessageBox.Show("Données actualisées.", "Actualisation");
-        }
-
-        private void MenuFermerTout_Click(object sender, RoutedEventArgs e)
-        {
-            CanvaMDI.Children.Clear();
-            _decalageX = 30;
-            _decalageY = 30;
         }
 
         private void BtnDeconnexion_Click(object sender, RoutedEventArgs e)
@@ -319,33 +371,23 @@ namespace AP2_prepOrder
             _role = string.Empty;
             TxtNomUtilisateur.Text = "Utilisateur déconnecté";
             TxtRoleUtilisateur.Text = "Aucun rôle";
-            MasquerTousLesElements();
-           
-            Connexion PageConnexion = new Connexion();
+            MasquerTousLesBoutons();
+
+            Connexion pageConnexion = new Connexion();
             if (Window.GetWindow(this) is Window fenetreParente)
             {
                 fenetreParente.WindowState = WindowState.Maximized;
-                fenetreParente.Content = PageConnexion;
+                fenetreParente.Content = pageConnexion;
             }
             else if (Parent is Panel panelParent)
             {
                 panelParent.Children.Clear();
-                panelParent.Children.Add(PageConnexion);
+                panelParent.Children.Add(pageConnexion);
             }
             else if (Parent is ContentControl contentControlParent)
             {
-                contentControlParent.Content = PageConnexion;
+                contentControlParent.Content = pageConnexion;
             }
-        }
-
-        private void MenuQuitter_Click(object sender, RoutedEventArgs e)
-        {
-            Application.Current.Shutdown();
-        }
-
-        private void MenuAide_Click(object sender, RoutedEventArgs e)
-        {
-            MessageBox.Show("Prep'Order - Application de gestion des préparations de commande.", "À propos");
         }
     }
 }

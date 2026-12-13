@@ -45,6 +45,7 @@ namespace AP2_prepOrder
             _surOuvertureDetail = action;
         }
 
+        // Récupère les préparations du préparateur et repère celle qui est actuellement en cours
         public void ChargerDonnees()
         {
             _toutesLesPreparations = _repo.GetPreparations(_utilisateur.Id);
@@ -140,6 +141,7 @@ namespace AP2_prepOrder
             }
         }
 
+        // Filtre la liste selon le statut sélectionné et le texte saisi dans la barre de recherche
         private void AppliquerFiltres()
         {
             string texteRecherche = txtRecherche.Text.Trim().ToLower();
@@ -189,6 +191,7 @@ namespace AP2_prepOrder
             lblCompteurPreparations.Text = "(" + filtrees.Count + " préparation(s))";
         }
 
+        // Attend que la ligne du tableau soit chargée avant de remplir ses cellules
         private void dgPreparations_LoadingRow(object? sender, DataGridRowEventArgs e)
         {
             if (e.Row.Item is Preparation prep)
@@ -311,6 +314,7 @@ namespace AP2_prepOrder
             }
         }
 
+        // Recherche le premier contrôle enfant d'un type donné dans une cellule du DataGrid
         private T? TrouverPremierEnfant<T>(DependencyObject? parent) where T : DependencyObject
         {
             T? resultat = null;
@@ -337,7 +341,7 @@ namespace AP2_prepOrder
 
             return resultat;
         }
-
+        // Si la préparation n'est pas encore commencée, on la passe en "En cours" avant d'ouvrir le détail
         private void btnActionLigne_Click(object sender, RoutedEventArgs e)
         {
             Button? btn = sender as Button;

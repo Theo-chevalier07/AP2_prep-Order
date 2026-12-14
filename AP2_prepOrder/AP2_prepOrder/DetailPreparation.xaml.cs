@@ -172,7 +172,13 @@ namespace AP2_prepOrder
                     e.Row.Background = Brushes.White;
                 }
 
-                RemplirLigneDataGrid(e.Row, item);
+                Dispatcher.BeginInvoke(
+                    new Action(delegate
+                    {
+                        RemplirLigneDataGrid(e.Row, item);
+                    }),
+                    System.Windows.Threading.DispatcherPriority.Loaded
+                );
             }
             else
             {

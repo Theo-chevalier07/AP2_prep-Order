@@ -1,0 +1,147 @@
+﻿<UserControl x:Class="AP2_prepOrder.ZoneMDI"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#D8D8D2"
+             HorizontalAlignment="Stretch"
+             VerticalAlignment="Stretch">
+    <DockPanel>
+        <!-- Barre d'outils unique avec icônes (sans barre de menu du haut) -->
+        <Border DockPanel.Dock="Top" Background="#F8F9FA" BorderBrush="#1976D2" BorderThickness="0,1,0,2" Padding="8,4">
+            <DockPanel LastChildFill="False">
+                <WrapPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                    <!-- Responsable -->
+                    <Button x:Name="BtnImporterCsv" Margin="0,0,12,0" Padding="6,4" Background="Transparent" BorderThickness="0" Click="BtnImporterCsv_Click">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                            <Image Source="/Images/ImportCSVOff.png" Width="22" Height="22" Margin="0,0,0,2"/>
+                            <TextBlock Text="Importer CSV" HorizontalAlignment="Center" FontSize="11"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="BtnCommandes" Margin="0,0,12,0" Padding="6,4" Background="Transparent" BorderThickness="0" Click="BtnCommandes_Click">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                            <Image Source="/Images/VoirCommandesOff.png" Width="22" Height="22" Margin="0,0,0,2"/>
+                            <TextBlock Text="Commandes" HorizontalAlignment="Center" FontSize="11"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="BtnAssigner" Margin="0,0,12,0" Padding="6,4" Background="Transparent" BorderThickness="0" Click="BtnAssigner_Click">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                            <Image Source="/Images/assigner.png" Width="22" Height="22" Margin="0,0,0,2"/>
+                            <TextBlock Text="Assigner" HorizontalAlignment="Center" FontSize="11"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="BtnSuivi" Margin="0,0,12,0" Padding="6,4" Background="Transparent" BorderThickness="0" Click="BtnSuivi_Click">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                            <Image Source="/Images/Suivie.png" Width="22" Height="22" Margin="0,0,0,2"/>
+                            <TextBlock Text="Suivi" HorizontalAlignment="Center" FontSize="11"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="BtnUtilisateurs" Margin="0,0,12,0" Padding="6,4" Background="Transparent" BorderThickness="0" Click="BtnUtilisateurs_Click">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                            <Image Source="/Images/UtilisateurIconeOff.png" Width="22" Height="22" Margin="0,0,0,2"/>
+                            <TextBlock Text="Utilisateurs" HorizontalAlignment="Center" FontSize="11"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Préparateur -->
+                    <Button x:Name="BtnMesPreparations" Margin="0,0,12,0" Padding="6,4" Background="Transparent" BorderThickness="0" Click="BtnMesPreparations_Click">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                            <Image Source="/Images/VoirCommandesOff.png" Width="22" Height="22" Margin="0,0,0,2"/>
+                            <TextBlock Text="Mes préparations" HorizontalAlignment="Center" FontSize="11"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="BtnDetailPreparation" Margin="0,0,12,0" Padding="6,4" Background="Transparent" BorderThickness="0" Click="BtnDetailPreparation_Click">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                            <Image Source="/Images/DetailsIcone.png" Width="22" Height="22" Margin="0,0,0,2"/>
+                            <TextBlock Text="Détail" HorizontalAlignment="Center" FontSize="11"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="BtnNotifierCariste" Margin="0,0,12,0" Padding="6,4" Background="Transparent" BorderThickness="0" Click="BtnNotifierCariste_Click">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                            <Image Source="/Images/NotifierIcone.png" Width="22" Height="22" Margin="0,0,0,2"/>
+                            <TextBlock Text="Notifier cariste" HorizontalAlignment="Center" FontSize="11"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Cariste / Réapprovisionnement -->
+                    <Button x:Name="BtnDemandesReappro" Margin="0,0,12,0" Padding="6,4" Background="Transparent" BorderThickness="0" Click="BtnDemandesReappro_Click">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                            <Image Source="/Images/VoirCommandesOff.png" Width="22" Height="22" Margin="0,0,0,2"/>
+                            <TextBlock Text="Demandes" HorizontalAlignment="Center" FontSize="11"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="BtnConfirmerStockage" Margin="0,0,12,0" Padding="6,4" Background="Transparent" BorderThickness="0" Click="BtnConfirmerStockage_Click">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                            <Image Source="/Images/ConfStockage.png" Width="22" Height="22" Margin="0,0,0,2"/>
+                            <TextBlock Text="Confirmer stockage" HorizontalAlignment="Center" FontSize="11"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="BtnStockageHauteur" Margin="0,0,12,0" Padding="6,4" Background="Transparent" BorderThickness="0" Click="BtnStockageHauteur_Click">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                            <Image Source="/Images/StockageIcone.png" Width="22" Height="22" Margin="0,0,0,2"/>
+                            <TextBlock Text="Stockage hauteur" HorizontalAlignment="Center" FontSize="11"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Bouton commun Actualiser -->
+                    <Button x:Name="BtnActualiser" Margin="0,0,12,0" Padding="6,4" Background="Transparent" BorderThickness="0" Click="BtnActualiser_Click">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                            <Image Source="/Images/RefreshIcone.png" Width="22" Height="22" Margin="0,0,0,2"/>
+                            <TextBlock Text="Actualiser" HorizontalAlignment="Center" FontSize="11"/>
+                        </StackPanel>
+                    </Button>
+                </WrapPanel>
+
+                <!-- Bouton Déconnexion à droite -->
+                <Button x:Name="BtnDeconnexion"
+                        DockPanel.Dock="Right"
+                        Padding="6,4"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Click="BtnDeconnexion_Click">
+                    <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+                        <Image Source="/Images/DeconectIcone.png" Width="22" Height="22" Margin="0,0,0,2"/>
+                        <TextBlock Text="Déconnexion" HorizontalAlignment="Center" FontSize="11"/>
+                    </StackPanel>
+                </Button>
+            </DockPanel>
+        </Border>
+
+        <!-- Zone centrale MDI + encart utilisateur en bas à droite -->
+        <Grid>
+            <Canvas x:Name="CanvaMDI" ClipToBounds="True"/>
+            <Border HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    Margin="16"
+                    Padding="14,10"
+                    Background="White"
+                    BorderBrush="#CCCCCC"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Width="270">
+                <StackPanel>
+                    <TextBlock x:Name="TxtNomUtilisateur"
+                               Text="Utilisateur connecté"
+                               FontWeight="Bold"
+                               FontSize="13"
+                               Foreground="#222222"/>
+                    <TextBlock x:Name="TxtRoleUtilisateur"
+                               Text="Rôle"
+                               FontSize="12"
+                               Foreground="#555555"
+                               Margin="0,2,0,4"/>
+                    <TextBlock Text="La barre d'outils s'adapte au rôle de l'utilisateur connecté."
+                               FontSize="11"
+                               Foreground="#777777"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</UserControl>

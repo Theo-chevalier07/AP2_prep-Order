@@ -1,0 +1,263 @@
+﻿<UserControl x:Class="AP2_prepOrder.SignalerProbleme"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#F5F5F4">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- COLONNE DE GAUCHE -->
+            <StackPanel Grid.Column="0">
+                <!-- Statut de la préparation -->
+                <Border Background="White" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="6" Padding="16" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="Statut de la préparation" FontSize="14" FontWeight="SemiBold" Foreground="#1F2937" Margin="0,0,0,14"/>
+
+                        <Grid Margin="10,0,10,16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Width="22" Height="22" CornerRadius="11" Background="#166534">
+                                    <TextBlock Text="✓" Foreground="White" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="Assignée" Margin="8,0,0,0" FontWeight="SemiBold" Foreground="#1F2937" VerticalAlignment="Center"/>
+                            </StackPanel>
+
+                            <Border Grid.Column="1" Height="2" Background="#D1D5DB" Margin="12,0" VerticalAlignment="Center"/>
+
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border x:Name="bdEtapeEnCours" Width="22" Height="22" CornerRadius="11" Background="#C81E1E">
+                                    <TextBlock Text="2" Foreground="White" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock x:Name="lblEtapeEnCours" Text="En cours" Margin="8,0,0,0" FontWeight="SemiBold" Foreground="#1F2937" VerticalAlignment="Center"/>
+                            </StackPanel>
+
+                            <Border Grid.Column="3" Height="2" Background="#E5E7EB" Margin="12,0" VerticalAlignment="Center"/>
+
+                            <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border x:Name="bdEtapeTerminee" Width="22" Height="22" CornerRadius="11" Background="#D1D5DB">
+                                    <TextBlock Text="3" Foreground="#4B5563" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="Terminée" Margin="8,0,0,0" Foreground="#4B5563" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" Background="#FEF2F2" BorderBrush="#C81E1E" BorderThickness="1.5" CornerRadius="6" Padding="10,12">
+                                <TextBlock x:Name="lblStatutActuel" Text="✓  En cours" Foreground="#C81E1E" FontWeight="SemiBold" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+
+                            <Button x:Name="btnTerminerPrep"
+                                    Grid.Column="2"
+                                    Background="#E7E5E4"
+                                    BorderBrush="#D6D3D1"
+                                    BorderThickness="1"
+                                    Padding="10,8"
+                                    Cursor="Hand"
+                                    Click="btnTerminerPrep_Click">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <TextBlock Text="Terminée" FontWeight="SemiBold" Foreground="#4B5563" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="lblLignesRestantes" Text="(3 lignes restantes)" FontSize="12" Foreground="#4B5563" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Signaler un problème -->
+                <Border Background="White" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="6" Padding="16">
+                    <StackPanel>
+                        <TextBlock Text="Signaler un problème" FontSize="14" FontWeight="SemiBold" Foreground="#1F2937" Margin="0,0,0,12"/>
+
+                        <TextBlock Text="Type de problème" FontSize="12" FontWeight="SemiBold" Foreground="#374151" Margin="0,0,0,6"/>
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="8"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="8"/>
+                                <ColumnDefinition Width="0.75*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" Background="#FEF2F2" BorderBrush="#C81E1E" BorderThickness="1.5" CornerRadius="6" Padding="10,9">
+                                <RadioButton x:Name="rbProduitManquant" Content="Produit manquant" IsChecked="True" FontWeight="SemiBold" Foreground="#1F2937"/>
+                            </Border>
+
+                            <Border Grid.Column="2" Background="White" BorderBrush="#D1D5DB" BorderThickness="1" CornerRadius="6" Padding="10,9">
+                                <RadioButton x:Name="rbProduitEndommage" Content="Produit endommagé" FontWeight="SemiBold" Foreground="#1F2937"/>
+                            </Border>
+
+                            <Border Grid.Column="4" Background="White" BorderBrush="#D1D5DB" BorderThickness="1" CornerRadius="6" Padding="10,9">
+                                <RadioButton x:Name="rbAutre" Content="Autre" FontWeight="SemiBold" Foreground="#1F2937"/>
+                            </Border>
+                        </Grid>
+
+                        <TextBlock Text="Produit concerné" FontSize="12" FontWeight="SemiBold" Foreground="#374151" Margin="0,0,0,6"/>
+                        <ComboBox x:Name="cbProduitConcerne"
+                                  Height="36"
+                                  Padding="10,6"
+                                  Background="White"
+                                  BorderBrush="#9CA3AF"
+                                  Margin="0,0,0,12"
+                                  SelectionChanged="cbProduitConcerne_SelectionChanged"/>
+
+                        <TextBlock Text="Commentaire (facultatif)" FontSize="12" FontWeight="SemiBold" Foreground="#374151" Margin="0,0,0,6"/>
+                        <TextBox x:Name="txtCommentaire"
+                                 Height="66"
+                                 TextWrapping="Wrap"
+                                 AcceptsReturn="True"
+                                 Padding="10,8"
+                                 BorderBrush="#9CA3AF"
+                                 Margin="0,0,0,18"/>
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button x:Name="btnAnnuler"
+                                    Content="Annuler"
+                                    Height="36"
+                                    Padding="16,0"
+                                    Margin="0,0,8,0"
+                                    Background="White"
+                                    BorderBrush="#9CA3AF"
+                                    FontWeight="SemiBold"
+                                    Cursor="Hand"
+                                    Click="btnAnnuler_Click"/>
+
+                            <Button x:Name="btnEnvoyerSignalement"
+                                    Content="Envoyer le signalement"
+                                    Height="36"
+                                    Padding="18,0"
+                                    Background="#C81E1E"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    FontWeight="SemiBold"
+                                    Cursor="Hand"
+                                    Click="btnEnvoyerSignalement_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- COLONNE DE DROITE -->
+            <StackPanel Grid.Column="2">
+                <!-- Notification au cariste -->
+                <Border Background="White" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="6" Padding="16" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="Notification au cariste · picking épuisé" FontSize="14" FontWeight="SemiBold" Foreground="#1F2937" Margin="0,0,0,8"/>
+                        <TextBlock Text="Le cariste reçoit la demande et replace une palette complète en zone de picking." FontSize="12.5" Foreground="#4B5563" Margin="0,0,0,12"/>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Produit à réapprovisionner" FontSize="12" FontWeight="SemiBold" Foreground="#374151" Margin="0,0,0,6"/>
+                                <TextBox x:Name="txtProduitReappro" Height="36" Padding="10,7" IsReadOnly="True" Background="White" BorderBrush="#9CA3AF"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Quantité" FontSize="12" FontWeight="SemiBold" Foreground="#374151" Margin="0,0,0,6"/>
+                                <TextBox x:Name="txtQuantiteReappro" Text="1 palette complète" Height="36" Padding="10,7" IsReadOnly="True" Background="White" BorderBrush="#9CA3AF"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Button x:Name="btnNotifierCariste"
+                                Content="🔔  Notifier le cariste"
+                                Height="40"
+                                Background="#C81E1E"
+                                Foreground="White"
+                                FontSize="13.5"
+                                FontWeight="SemiBold"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                Click="btnNotifierCariste_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Palettes disponibles en réserve -->
+                <Border Background="White" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="6" Padding="16" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock x:Name="lblTitreReserve" Text="Palettes disponibles en réserve" FontSize="14" FontWeight="SemiBold" Foreground="#1F2937" Margin="0,0,0,10"/>
+
+                        <DataGrid x:Name="dgPalettesReserve"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False"
+                                  IsReadOnly="True"
+                                  HeadersVisibility="Column"
+                                  GridLinesVisibility="Horizontal"
+                                  HorizontalGridLinesBrush="#F3F4F6"
+                                  BorderThickness="0"
+                                  Background="White"
+                                  RowHeight="34"
+                                  MaxHeight="130">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Emplacement en hauteur" Width="2*"/>
+                                <DataGridTextColumn Header="Colis" Width="0.7*"/>
+                                <DataGridTemplateColumn Header="État" Width="*">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border Background="#DCFCE7" CornerRadius="10" Padding="8,2" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                                <TextBlock Text="• Disponible" Foreground="#15803D" FontSize="11.5" FontWeight="SemiBold"/>
+                                            </Border>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Mes demandes du jour -->
+                <Border Background="White" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="6" Padding="16">
+                    <StackPanel>
+                        <TextBlock Text="Mes demandes du jour" FontSize="14" FontWeight="SemiBold" Foreground="#1F2937" Margin="0,0,0,10"/>
+
+                        <DataGrid x:Name="dgDemandesJour"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False"
+                                  IsReadOnly="True"
+                                  HeadersVisibility="Column"
+                                  GridLinesVisibility="Horizontal"
+                                  HorizontalGridLinesBrush="#F3F4F6"
+                                  BorderThickness="0"
+                                  Background="White"
+                                  RowHeight="34"
+                                  MaxHeight="130">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Produit" Width="1.5*"/>
+                                <DataGridTextColumn Header="Envoyée" Width="*"/>
+                                <DataGridTemplateColumn Header="État" Width="*">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border Background="#DCFCE7" CornerRadius="10" Padding="8,2" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                                <TextBlock Text="• Palette en place" Foreground="#15803D" FontSize="11.5" FontWeight="SemiBold"/>
+                                            </Border>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

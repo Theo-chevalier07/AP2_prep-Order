@@ -23,6 +23,13 @@ namespace AP2_prepOrder
             _ligne = ligne;
             _utilisateur = utilisateur;
 
+            rbProduitManquant.Checked += TypeProbleme_Changed;
+            rbProduitManquant.Unchecked += TypeProbleme_Changed;
+            rbProduitEndommage.Checked += TypeProbleme_Changed;
+            rbProduitEndommage.Unchecked += TypeProbleme_Changed;
+            rbAutre.Checked += TypeProbleme_Changed;
+            rbAutre.Unchecked += TypeProbleme_Changed;
+
             dgPalettesReserve.LoadingRow += dgPalettesReserve_LoadingRow;
             dgDemandesJour.LoadingRow += dgDemandesJour_LoadingRow;
 
@@ -107,13 +114,13 @@ namespace AP2_prepOrder
             }
 
             MettreAJourProduitReappro();
+            MettreAJourContoursTypeProbleme();
         }
 
         private void ChargerDonnees()
         {
             MettreAJourProduitReappro();
 
-            // À relier à tes méthodes de repository si tu as les procédures/requêtes correspondantes
             dgPalettesReserve.ItemsSource = new List<string>();
             dgDemandesJour.ItemsSource = new List<string>();
         }
@@ -133,6 +140,45 @@ namespace AP2_prepOrder
 
             txtProduitReappro.Text = nomProduit;
             lblTitreReserve.Text = "Palettes disponibles en réserve · " + nomProduit;
+        }
+
+        private void TypeProbleme_Changed(object sender, RoutedEventArgs e)
+        {
+            MettreAJourContoursTypeProbleme();
+        }
+
+        private void MettreAJourContoursTypeProbleme()
+        {
+            if (rbProduitManquant != null)
+            {
+                AppliquerStyleCarteProbleme(bdProduitManquant, rbProduitManquant.IsChecked == true);
+            }
+
+            if (rbProduitEndommage != null)
+            {
+                AppliquerStyleCarteProbleme(bdProduitEndommage, rbProduitEndommage.IsChecked == true);
+            }
+
+            if (rbAutre != null)
+            {
+                AppliquerStyleCarteProbleme(bdAutre, rbAutre.IsChecked == true);
+            }
+        }
+
+        private void AppliquerStyleCarteProbleme(Border carte, bool estSelectionne)
+        {
+            if (estSelectionne)
+            {
+                carte.Background = new SolidColorBrush(Color.FromRgb(254, 242, 242));
+                carte.BorderBrush = new SolidColorBrush(Color.FromRgb(200, 30, 30));
+                carte.BorderThickness = new Thickness(1.5);
+            }
+            else
+            {
+                carte.Background = Brushes.White;
+                carte.BorderBrush = new SolidColorBrush(Color.FromRgb(209, 213, 219));
+                carte.BorderThickness = new Thickness(1);
+            }
         }
 
         private string GetTypeProblemeSelectionne()

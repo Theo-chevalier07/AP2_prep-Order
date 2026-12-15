@@ -95,16 +95,16 @@
                                 <ColumnDefinition Width="0.75*"/>
                             </Grid.ColumnDefinitions>
 
-                            <Border Grid.Column="0" Background="#FEF2F2" BorderBrush="#C81E1E" BorderThickness="1.5" CornerRadius="6" Padding="10,9">
-                                <RadioButton x:Name="rbProduitManquant" Content="Produit manquant" IsChecked="True" FontWeight="SemiBold" Foreground="#1F2937"/>
+                            <Border x:Name="bdProduitManquant" Grid.Column="0" Background="#FEF2F2" BorderBrush="#C81E1E" BorderThickness="1.5" CornerRadius="6" Padding="10,9">
+                                <RadioButton x:Name="rbProduitManquant" Content="Produit manquant" GroupName="TypeProbleme" IsChecked="True" FontWeight="SemiBold" Foreground="#1F2937" Checked="TypeProbleme_Changed" Unchecked="TypeProbleme_Changed"/>
                             </Border>
 
-                            <Border Grid.Column="2" Background="White" BorderBrush="#D1D5DB" BorderThickness="1" CornerRadius="6" Padding="10,9">
-                                <RadioButton x:Name="rbProduitEndommage" Content="Produit endommagé" FontWeight="SemiBold" Foreground="#1F2937"/>
+                            <Border x:Name="bdProduitEndommage" Grid.Column="2" Background="White" BorderBrush="#D1D5DB" BorderThickness="1" CornerRadius="6" Padding="10,9">
+                                <RadioButton x:Name="rbProduitEndommage" Content="Produit endommagé" GroupName="TypeProbleme" FontWeight="SemiBold" Foreground="#1F2937" Checked="TypeProbleme_Changed" Unchecked="TypeProbleme_Changed"/>
                             </Border>
 
-                            <Border Grid.Column="4" Background="White" BorderBrush="#D1D5DB" BorderThickness="1" CornerRadius="6" Padding="10,9">
-                                <RadioButton x:Name="rbAutre" Content="Autre" FontWeight="SemiBold" Foreground="#1F2937"/>
+                            <Border x:Name="bdAutre" Grid.Column="4" Background="White" BorderBrush="#D1D5DB" BorderThickness="1" CornerRadius="6" Padding="10,9">
+                                <RadioButton x:Name="rbAutre" Content="Autre" GroupName="TypeProbleme" FontWeight="SemiBold" Foreground="#1F2937" Checked="TypeProbleme_Changed" Unchecked="TypeProbleme_Changed"/>
                             </Border>
                         </Grid>
 

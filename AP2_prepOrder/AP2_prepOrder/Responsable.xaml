@@ -5,181 +5,123 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:AP2_prepOrder"
              mc:Ignorable="d" 
-             d:DesignHeight="700" d:DesignWidth="1280">
-    <Grid>
-        <Window 
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Import CSV et découpage par zone"
-        Height="700" Width="1220" MinHeight="620" MinWidth="980"
-        Background="#F4F6F9"
-        FontFamily="Segoe UI">
+             d:DesignHeight="700" d:DesignWidth="1280"
+             Background="#F4F6F9"
+             FontFamily="Segoe UI">
 
-            <Window.Resources>
-                <Style x:Key="CardBorder" TargetType="Border">
-                    <Setter Property="Background" Value="White"/>
-                    <Setter Property="BorderBrush" Value="#E2E8F0"/>
-                    <Setter Property="BorderThickness" Value="1"/>
-                    <Setter Property="CornerRadius" Value="8"/>
-                    <Setter Property="Padding" Value="18"/>
-                </Style>
+    <UserControl.Resources>
+        <Style x:Key="CardBorder" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="18"/>
+        </Style>
 
-                <Style x:Key="SecondaryButton" TargetType="Button">
-                    <Setter Property="Background" Value="White"/>
-                    <Setter Property="Foreground" Value="#1E293B"/>
-                    <Setter Property="BorderBrush" Value="#CBD5E1"/>
-                    <Setter Property="BorderThickness" Value="1"/>
-                    <Setter Property="Padding" Value="14,8"/>
-                    <Setter Property="FontSize" Value="13"/>
-                    <Setter Property="FontWeight" Value="SemiBold"/>
-                    <Setter Property="Cursor" Value="Hand"/>
-                    <Setter Property="Template">
-                        <Setter.Value>
-                            <ControlTemplate TargetType="Button">
-                                <Border Background="{TemplateBinding Background}"
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#1E293B"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
                                 CornerRadius="6"
                                 Padding="{TemplateBinding Padding}">
-                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                </Border>
-                                <ControlTemplate.Triggers>
-                                    <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter Property="Background" Value="#F8FAFC"/>
-                                    </Trigger>
-                                    <Trigger Property="IsEnabled" Value="False">
-                                        <Setter Property="Opacity" Value="0.5"/>
-                                    </Trigger>
-                                </ControlTemplate.Triggers>
-                            </ControlTemplate>
-                        </Setter.Value>
-                    </Setter>
-                </Style>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#F8FAFC"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
 
-                <Style x:Key="PrimaryDangerButton" TargetType="Button">
-                    <Setter Property="Background" Value="#D91E2A"/>
-                    <Setter Property="Foreground" Value="White"/>
-                    <Setter Property="BorderThickness" Value="0"/>
-                    <Setter Property="Padding" Value="18,9"/>
-                    <Setter Property="FontSize" Value="13"/>
-                    <Setter Property="FontWeight" Value="SemiBold"/>
-                    <Setter Property="Cursor" Value="Hand"/>
-                    <Setter Property="Template">
-                        <Setter.Value>
-                            <ControlTemplate TargetType="Button">
-                                <Border Background="{TemplateBinding Background}"
+        <Style x:Key="PrimaryDangerButton" TargetType="Button">
+            <Setter Property="Background" Value="#D91E2A"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="18,9"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
                                 CornerRadius="6"
                                 Padding="{TemplateBinding Padding}">
-                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                </Border>
-                                <ControlTemplate.Triggers>
-                                    <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter Property="Background" Value="#B91620"/>
-                                    </Trigger>
-                                    <Trigger Property="IsEnabled" Value="False">
-                                        <Setter Property="Background" Value="#FCA5A5"/>
-                                    </Trigger>
-                                </ControlTemplate.Triggers>
-                            </ControlTemplate>
-                        </Setter.Value>
-                    </Setter>
-                </Style>
-            </Window.Resources>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#B91620"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Background" Value="#FCA5A5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
 
-            <Grid>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 1. STEPPER SUPÉRIEUR DYNAMIQUE -->
+        <Border Grid.Row="0" Background="White" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="24,14">
+            
+        </Border>
+
+        <!-- 2. CONTENU PRINCIPAL -->
+        <Grid Grid.Row="1" Margin="20,18,20,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="390" MinWidth="330"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- COLONNE GAUCHE -->
+            <Grid Grid.Column="0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="14"/>
                     <RowDefinition Height="*"/>
-                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
-                <!-- 1. STEPPER SUPÉRIEUR DYNAMIQUE -->
-                <Border Grid.Row="0" Background="White" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="24,14">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
+                <!-- 1. Fichier à importer -->
+                <Border Grid.Row="0" Style="{StaticResource CardBorder}">
+                    <StackPanel>
+                        <TextBlock Text="1 · Fichier à importer" FontSize="15" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,14"/>
+                        <TextBlock Text="Fichier de commandes (.csv)" FontSize="12" FontWeight="SemiBold" Foreground="#334155" Margin="0,0,0,6"/>
 
-                        <!-- Étape 1 -->
-                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Border x:Name="Step1Badge" Width="26" Height="26" CornerRadius="13" Background="#D91E2A" Margin="0,0,8,0">
-                                <TextBlock x:Name="Step1Text" Text="1" Foreground="White" FontWeight="Bold" FontSize="12"
-                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                            <TextBlock Text="Fichier CSV" FontWeight="SemiBold" FontSize="13" Foreground="#0F172A" VerticalAlignment="Center"/>
-                        </StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="8"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
 
-                        <Border Grid.Column="1" Height="2" Background="#CBD5E1" Margin="12,0" VerticalAlignment="Center"/>
-
-                        <!-- Étape 2 -->
-                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Border x:Name="Step2Badge" Width="26" Height="26" CornerRadius="13" Background="#E2E8F0" Margin="0,0,8,0">
-                                <TextBlock x:Name="Step2Text" Text="2" Foreground="#64748B" FontWeight="SemiBold" FontSize="12"
-                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                            <TextBlock x:Name="Step2Label" Text="Contrôle des lignes" FontSize="13" Foreground="#94A3B8" VerticalAlignment="Center"/>
-                        </StackPanel>
-
-                        <Border Grid.Column="3" Height="2" Background="#CBD5E1" Margin="12,0" VerticalAlignment="Center"/>
-
-                        <!-- Étape 3 -->
-                        <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Border x:Name="Step3Badge" Width="26" Height="26" CornerRadius="13" Background="#E2E8F0" Margin="0,0,8,0">
-                                <TextBlock x:Name="Step3Text" Text="3" Foreground="#64748B" FontWeight="SemiBold" FontSize="12"
-                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                            <TextBlock x:Name="Step3Label" Text="Lignes à importer" FontSize="13" Foreground="#94A3B8" VerticalAlignment="Center"/>
-                        </StackPanel>
-
-                        <Border Grid.Column="5" Height="2" Background="#E2E8F0" Margin="12,0" VerticalAlignment="Center"/>
-
-                        <!-- Étape 4 -->
-                        <StackPanel Grid.Column="6" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Border x:Name="Step4Badge" Width="26" Height="26" CornerRadius="13" Background="#E2E8F0" Margin="0,0,8,0">
-                                <TextBlock x:Name="Step4Text" Text="4" Foreground="#64748B" FontWeight="SemiBold" FontSize="12"
-                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                            <TextBlock x:Name="Step4Label" Text="Création en base" FontSize="13" Foreground="#94A3B8" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Grid>
-                </Border>
-
-                <!-- 2. CONTENU PRINCIPAL -->
-                <Grid Grid.Row="1" Margin="20,18,20,12">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="390" MinWidth="330"/>
-                        <ColumnDefinition Width="16"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-
-                    <!-- COLONNE GAUCHE -->
-                    <Grid Grid.Column="0">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="14"/>
-                            <RowDefinition Height="*"/>
-                        </Grid.RowDefinitions>
-
-                        <!-- 1. Fichier à importer -->
-                        <Border Grid.Row="0" Style="{StaticResource CardBorder}">
-                            <StackPanel>
-                                <TextBlock Text="1 · Fichier à importer" FontSize="15" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,14"/>
-                                <TextBlock Text="Fichier de commandes (.csv)" FontSize="12" FontWeight="SemiBold" Foreground="#334155" Margin="0,0,0,6"/>
-
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="8"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-
-                                    <TextBox x:Name="FilePathTextBox"
+                            <TextBox x:Name="FilePathTextBox"
                                      Grid.Column="0"
                                      IsReadOnly="True"
                                      Text="Aucun fichier sélectionné"
@@ -191,133 +133,128 @@
                                      FontSize="13"
                                      VerticalContentAlignment="Center"/>
 
-                                    <Button x:Name="btn_parcourir" Grid.Column="2"
+                            <Button x:Name="btn_parcourir" Grid.Column="2"
                                     Content="Parcourir..."
                                     Click="Parcourir_Click"
                                     Style="{StaticResource SecondaryButton}"
                                     Padding="12,7"/>
-                                </Grid>
+                        </Grid>
 
-                                <TextBlock x:Name="FileMetaTextBlock"
+                        <TextBlock x:Name="FileMetaTextBlock"
                                    Text="En attente d'un fichier CSV"
                                    FontSize="11.5"
                                    Foreground="#64748B"
                                    Margin="0,8,0,0"/>
-                            </StackPanel>
-                        </Border>
+                    </StackPanel>
+                </Border>
 
-                        <!-- 2. Contrôle des lignes -->
-                        <Border Grid.Row="2" Style="{StaticResource CardBorder}">
-                            <Grid>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="*"/>
-                                </Grid.RowDefinitions>
+                <!-- 2. Contrôle des lignes -->
+                <Border Grid.Row="2" Style="{StaticResource CardBorder}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
 
-                                <TextBlock Grid.Row="0" Text="2 · Contrôle des lignes" FontSize="15" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,14"/>
+                        <TextBlock Grid.Row="0" Text="2 · Contrôle des lignes" FontSize="15" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,14"/>
 
-                                <ItemsControl Grid.Row="1" x:Name="ControleItemsControl">
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <Grid Margin="0,0,0,10">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="22"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                </Grid.ColumnDefinitions>
-                                                <TextBlock Text="{Binding Icone}"
+                        <ItemsControl Grid.Row="1" x:Name="ControleItemsControl">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="22"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Icone}"
                                                    Foreground="{Binding CouleurIcone}"
                                                    FontWeight="Bold"
                                                    FontSize="14"/>
-                                                <TextBlock Grid.Column="1"
+                                        <TextBlock Grid.Column="1"
                                                    Text="{Binding Message}"
                                                    Foreground="#334155"
                                                    TextWrapping="Wrap"
                                                    FontSize="13"/>
-                                            </Grid>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                            </Grid>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- COLONNE DROITE : LISTE DES LIGNES -->
+            <Border Grid.Column="2" Style="{StaticResource CardBorder}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="12"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0">
+                        <TextBlock Text="3 · Lignes détectées" FontSize="15" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
+                        <Border HorizontalAlignment="Right" Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="10,4">
+                            <TextBlock x:Name="ValidCountBadgeText" Text="0 ligne valide" FontSize="12" FontWeight="SemiBold" Foreground="#334155"/>
                         </Border>
                     </Grid>
 
-                    <!-- COLONNE DROITE : LISTE DES LIGNES -->
-                    <Border Grid.Column="2" Style="{StaticResource CardBorder}">
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="12"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="10"/>
-                                <RowDefinition Height="*"/>
-                            </Grid.RowDefinitions>
+                    <!-- Barre de filtre par zone + recherche -->
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
 
-                            <Grid Grid.Row="0">
-                                <TextBlock Text="3 · Lignes détectées" FontSize="15" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
-                                <Border HorizontalAlignment="Right" Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="10,4">
-                                    <TextBlock x:Name="ValidCountBadgeText" Text="0 ligne valide" FontSize="12" FontWeight="SemiBold" Foreground="#334155"/>
-                                </Border>
-                            </Grid>
-
-                            <!-- Barre de filtre par zone + recherche -->
-                            <Grid Grid.Row="2">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="200"/>
-                                    <ColumnDefinition Width="12"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-
-
-
-                                <TextBox x:Name="SearchTextBox"
+                        <TextBox x:Name="SearchTextBox"
                                  Grid.Column="2"
                                  Height="32"
                                  Padding="8,4"
-                                 VerticalContentAlignment="Center"
-                                 />
-                            </Grid>
+                                 VerticalContentAlignment="Center"/>
+                    </Grid>
 
-                            <ListView Grid.Row="4"
+                    <ListView Grid.Row="4"
                               x:Name="LignesListView"
                               BorderBrush="#E2E8F0"
                               BorderThickness="1"
                               Background="White"
                               ScrollViewer.VerticalScrollBarVisibility="Auto">
-                                <ListView.ItemContainerStyle>
-                                    <Style TargetType="ListViewItem">
-                                        <Setter Property="Padding" Value="4,6"/>
-                                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-                                    </Style>
-                                </ListView.ItemContainerStyle>
+                        <ListView.ItemContainerStyle>
+                            <Style TargetType="ListViewItem">
+                                <Setter Property="Padding" Value="4,6"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                        </ListView.ItemContainerStyle>
 
-                                <ListView.View>
-                                    <GridView>
-                                        <GridViewColumn Header="Clé produit" Width="130" DisplayMemberBinding="{Binding [0]}"/>
-                                        <GridViewColumn Header="Nom du produit" Width="280" DisplayMemberBinding="{Binding [1]}"/>
-                                        <GridViewColumn Header="Quantité" Width="100" DisplayMemberBinding="{Binding [2]}"/>
-                                        <GridViewColumn Header="Zone" Width="140" DisplayMemberBinding="{Binding [3]}"/>
-                                    </GridView>
-                                </ListView.View>
-                            </ListView>
-                        </Grid>
-                    </Border>
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="Clé produit" Width="130" DisplayMemberBinding="{Binding [0]}"/>
+                                <GridViewColumn Header="Nom du produit" Width="280" DisplayMemberBinding="{Binding [1]}"/>
+                                <GridViewColumn Header="Quantité" Width="100" DisplayMemberBinding="{Binding [2]}"/>
+                                <GridViewColumn Header="Zone" Width="140" DisplayMemberBinding="{Binding [3]}"/>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
                 </Grid>
+            </Border>
+        </Grid>
 
-                <!-- 3. BARRE D'ACTIONS INFÉRIEURE -->
-                <Border Grid.Row="2" Background="White" BorderBrush="#E2E8F0" BorderThickness="0,1,0,0" Padding="20,12">
-                    <Grid>
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+        <!-- 3. BARRE D'ACTIONS INFÉRIEURE -->
+        <Border Grid.Row="2" Background="White" BorderBrush="#E2E8F0" BorderThickness="0,1,0,0" Padding="20,12">
+            <Grid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center"/>
 
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                            <Button x:Name="ValidateButton"
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="ValidateButton"
                             Content="✓ Valider et importer en base"
                             Click="ValiderImport_Click"
                             IsEnabled="False"
                             Style="{StaticResource PrimaryDangerButton}"/>
-                        </StackPanel>
-                    </Grid>
-                </Border>
+                </StackPanel>
             </Grid>
-        </Window>
-        </Grid>
+        </Border>
+    </Grid>
 </UserControl>

@@ -1,7 +1,9 @@
-﻿using System;
+﻿using Microsoft.Data.SqlClient;
+using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Globalization;
 using System.Text;
-using Microsoft.Data.SqlClient;
 
 public record UtilisateurConnecte(int Id, string Prenom, string Nom, string Role);
 
@@ -87,6 +89,50 @@ namespace AP2_prepOrder
             return resultat;
 
         }
+
+        public async Task<int> ImporterDonneesCsv(List<string[]> donnees)
+        {
+            const string nomProcedure = "dbo.sp_ImporterDonneesCsv";
+
+            await using var conn = new SqlConnection(ConnectionString);
+            await conn.OpenAsync();
+
+            await using var tx = (SqlTransaction)await conn.BeginTransactionAsync();
+
+            int lignesTraitees = 0;
+
+            try
+            {
+                foreach (string[] ligne in donnees)
+                {
+                    if (ligne.Length < 4)
+                        continue;
+
+                    int.TryParse(ligne[2].Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out int quantite);
+
+                    await using var cmd = new SqlCommand(nomProcedure, conn, tx)
+                    {
+                        CommandType = CommandType.StoredProcedure
+                    };
+
+                    cmd.Parameters.AddWithValue("@CleProduit", ligne[0].Trim());
+                    cmd.Parameters.AddWithValue("@NomProduit", ligne[1].Trim());
+                    cmd.Parameters.AddWithValue("@Quantite", quantite);
+                    cmd.Parameters.AddWithValue("@Zone", ligne[3].Trim());
+
+                    lignesTraitees += await cmd.ExecuteNonQueryAsync();
+                }
+
+                await tx.CommitAsync();
+                return lignesTraitees;
+            }
+            catch
+            {
+                await tx.RollbackAsync();
+                throw;
+            }
+        }
+
 
     }
 }

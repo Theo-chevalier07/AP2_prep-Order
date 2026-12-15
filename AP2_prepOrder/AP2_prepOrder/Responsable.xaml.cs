@@ -51,6 +51,8 @@ namespace AP2_prepOrder
             {
                 LignesListView.Items.Add(ligne);
             }
+            ValidCountBadgeText.Text = $"{lesDonnees.Count} ligne(s) valide(s)";
+            ValidateButton.IsEnabled = lesDonnees.Count > 0;
         }
 
             private static List<string[]> LireCsvEnListe(string cheminFichier, char separateur)
@@ -84,9 +86,28 @@ namespace AP2_prepOrder
             return lignes;
         }
 
-        private void ValiderImport_Click(object sender, RoutedEventArgs e)
+        private async void ValiderImport_Click(object sender, RoutedEventArgs e)
         {
-            
+            if (lesDonnees.Count == 0)
+            {
+                MessageBox.Show("Aucune ligne à importer.", "Import", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            ValidateButton.IsEnabled = false;
+
+            try
+            {
+                var bdd = new BDD();
+                int nbTraitees = await bdd.ImporterDonneesCsv(lesDonnees);
+
+                MessageBox.Show($"{nbTraitees} ligne(s) traitée(s) via la procédure stockée.", "Succès", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                ValidateButton.IsEnabled = true;
+                MessageBox.Show($"Erreur lors de l'import : {ex.Message}", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
     }
 }

@@ -33,6 +33,14 @@ namespace AP2_prepOrder
                 {
                     ContentArea.Content = new ListeDemandes();
                 }
+                if (item.Header.ToString() == "Confirmer stockage")
+                {
+                    ContentArea.Content = new ConfirmerStockageControl();
+                }
+                if (item.Header.ToString() == "Stockage hauteur")
+                {
+                    ContentArea.Content = new StockageHauteurControl();
+                }
                 if (item.Header.ToString() == "Déconnexion")
                 {
                     MainWindow mainWindow = (MainWindow)Application.Current.MainWindow;

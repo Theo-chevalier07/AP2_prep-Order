@@ -96,7 +96,7 @@ namespace AP2_prepOrder
             Confirmer.Content = enAttente ? "Prendre en charge" : "Confirmer le déplacement";
 
             // Seul le cariste qui a pris la demande peut confirmer le déplacement
-            bool estMaDemande = ligne.Cariste == $"{_utilisateur.Prenom} {_utilisateur.Nom}";
+            bool estMaDemande = ligne.Cariste == Session.NomComplet;
             Confirmer.IsEnabled = enAttente || estMaDemande;
 
             // Préremplissage des emplacements (palette en hauteur + picking)
@@ -124,7 +124,7 @@ namespace AP2_prepOrder
                 if (_demandeSelectionnee.Statut == "En attente")
                 {
                     // Prise en charge
-                    int nb = await BDD.PrendreEnChargeDemande(idDemande, _utilisateur.Id);
+                    int nb = await BDD.PrendreEnChargeDemande(idDemande, Session.Utilisateur!.Id);
                     if (nb == 0)
                     {
                         MessageBox.Show("Cette demande vient d'être prise en charge par quelqu'un d'autre.");
@@ -142,7 +142,7 @@ namespace AP2_prepOrder
                         return;
                     }
 
-                    await BDD.ConfirmerDeplacement(idDemande, _utilisateur.Id, hAllee, hEtage, hNum, pAllee, pEtage, pNum, colis);
+                    await BDD.ConfirmerDeplacement(idDemande, Session.Utilisateur!.Id, hAllee, hEtage, hNum, pAllee, pEtage, pNum, colis);
                 }
             }
             catch (SqlException ex) when (ex.Number >= 50001 && ex.Number <= 50008)
@@ -158,7 +158,7 @@ namespace AP2_prepOrder
 
             // Rafraîchissement des listes et fermeture du détail
             lv_demandes.ItemsSource = await BDD.RecupererDemandesOuvertes();
-            // lv_demandesTraitees.ItemsSource = await BDD.RecupererDemandesTraitees();   // ton ListView du bas
+            lv_demandes_traitees.ItemsSource = await BDD.RecupererDemandesTraitees();
             // + recharge les compteurs "Ouvertes / Traitées aujourd'hui"
             detailDemande.Visibility = Visibility.Collapsed;
             titreDemande.Visibility = Visibility.Collapsed;

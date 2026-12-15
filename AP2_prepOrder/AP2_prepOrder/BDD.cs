@@ -9,6 +9,54 @@ public record UtilisateurConnecte(int Id, string Prenom, string Nom, string Role
 
 namespace AP2_prepOrder
 {
+    // ------------------------------------------------------------------
+    // Modèles utilisés par les écrans « Confirmer stockage » et « Stockage hauteur »
+    // ------------------------------------------------------------------
+
+    public enum EtatCase { Vide, Bas, Partiel, Plein }
+
+    /// <summary>Un emplacement avec sa quantité et sa capacité.</summary>
+    public record EmplacementStock(int AlleeNum, int EtageNum, int Num, int Quantite, int CapaciteMax)
+    {
+        public string Code => $"A{AlleeNum:00}_E{EtageNum:00}_{Num:00}";
+        public string Libelle => $"Allée {AlleeNum} · Étage {EtageNum} · Empl. {Num:00} ({Quantite} colis)";
+    }
+
+    public record DetailDemande(int Id, string Status, int ProduitId, string Produit, string Zone,
+                                string Preparateur, string Cariste, int? CaristeId);
+
+    /// <summary>Une case de la grille des racks en hauteur.</summary>
+    public record CaseHauteur(int AlleeNum, int EtageNum, int Num, int? ProduitId, string? Produit,
+                              string? Zone, int Quantite, int CapaciteMax)
+    {
+        public string Code => $"A{AlleeNum:00}_E{EtageNum:00}_{Num:00}";
+
+        // Plein : >= 90 % | Stock bas : < 30 % | Vide : 0 | Partiel : le reste
+        public EtatCase Etat
+        {
+            get
+            {
+                if (Quantite <= 0) return EtatCase.Vide;
+                if (CapaciteMax > 0 && Quantite >= 0.9 * CapaciteMax) return EtatCase.Plein;
+                if (CapaciteMax > 0 && Quantite < 0.3 * CapaciteMax) return EtatCase.Bas;
+                return EtatCase.Partiel;
+            }
+        }
+    }
+
+    public record InfosProduitHauteur(int? PickAllee, int? PickEtage, int? PickNum, int? DemandeId)
+    {
+        public string? PickingCode =>
+            PickAllee is null || PickEtage is null || PickNum is null
+                ? null
+                : $"A{PickAllee:00}_E{PickEtage:00}_{PickNum:00}";
+    }
+
+    public record ProduitListe(int Id, string Nom, string Zone)
+    {
+        public string Libelle => $"{Nom} ({Zone})";
+    }
+
     internal class BDD
     {
         private const string ConnectionString =
@@ -194,6 +242,146 @@ namespace AP2_prepOrder
             cmd.Parameters.AddWithValue("@pick_etage", pickEtage);
             cmd.Parameters.AddWithValue("@pick_num", pickNum);
             cmd.Parameters.AddWithValue("@colis", colis);
+
+            await cmd.ExecuteNonQueryAsync();
+        }
+
+        private static int? LireEntierNullable(SqlDataReader r, int i) => r.IsDBNull(i) ? null : r.GetInt32(i);
+        private static string? LireTexteNullable(SqlDataReader r, int i) => r.IsDBNull(i) ? null : r.GetString(i);
+
+        private static EmplacementStock LireEmplacementStock(SqlDataReader r) =>
+            new EmplacementStock(r.GetInt32(0), r.GetInt32(1), r.GetInt32(2), r.GetInt32(3), r.GetInt32(4));
+
+        // ---------- Confirmer stockage ----------
+
+        public async Task<int?> RecupererIdDemandeEnCours(int idCariste)
+        {
+            await using var conn = new SqlConnection(ConnectionString);
+            await conn.OpenAsync();
+
+            await using var cmd = CreerCommande(conn, "usp_DemandeEnCoursCariste");
+            cmd.Parameters.AddWithValue("@cariste_id", idCariste);
+
+            object? resultat = await cmd.ExecuteScalarAsync();
+            if (resultat is null || resultat is DBNull)
+                return null;
+
+            return Convert.ToInt32(resultat);
+        }
+
+        public async Task<DetailDemande?> RecupererDetailDemande(int idDemande)
+        {
+            await using var conn = new SqlConnection(ConnectionString);
+            await conn.OpenAsync();
+
+            await using var cmd = CreerCommande(conn, "usp_DetailDemande");
+            cmd.Parameters.AddWithValue("@id", idDemande);
+
+            await using var reader = await cmd.ExecuteReaderAsync();
+            if (!await reader.ReadAsync())
+                return null;
+
+            return new DetailDemande(
+                reader.GetInt32(0), reader.GetString(1), reader.GetInt32(2), reader.GetString(3),
+                reader.GetString(4), reader.GetString(5), reader.GetString(6), LireEntierNullable(reader, 7));
+        }
+
+        public async Task<List<EmplacementStock>> RecupererEmplacementsHauteurProduit(int idProduit)
+        {
+            var liste = new List<EmplacementStock>();
+
+            await using var conn = new SqlConnection(ConnectionString);
+            await conn.OpenAsync();
+
+            await using var cmd = CreerCommande(conn, "usp_EmplacementsHauteurProduit");
+            cmd.Parameters.AddWithValue("@produit_id", idProduit);
+
+            await using var reader = await cmd.ExecuteReaderAsync();
+            while (await reader.ReadAsync())
+                liste.Add(LireEmplacementStock(reader));
+
+            return liste;
+        }
+
+        public async Task<EmplacementStock?> RecupererEmplacementPickingProduit(int idProduit)
+        {
+            await using var conn = new SqlConnection(ConnectionString);
+            await conn.OpenAsync();
+
+            await using var cmd = CreerCommande(conn, "usp_EmplacementPickingProduit");
+            cmd.Parameters.AddWithValue("@produit_id", idProduit);
+
+            await using var reader = await cmd.ExecuteReaderAsync();
+            return await reader.ReadAsync() ? LireEmplacementStock(reader) : null;
+        }
+
+        // ---------- Stockage hauteur ----------
+
+        public async Task<List<CaseHauteur>> RecupererStockageHauteur(int numAllee)
+        {
+            var liste = new List<CaseHauteur>();
+
+            await using var conn = new SqlConnection(ConnectionString);
+            await conn.OpenAsync();
+
+            await using var cmd = CreerCommande(conn, "usp_StockageHauteur");
+            cmd.Parameters.AddWithValue("@allee_num", numAllee);
+
+            await using var reader = await cmd.ExecuteReaderAsync();
+            while (await reader.ReadAsync())
+            {
+                liste.Add(new CaseHauteur(
+                    reader.GetInt32(0), reader.GetInt32(1), reader.GetInt32(2),
+                    LireEntierNullable(reader, 3), LireTexteNullable(reader, 4), LireTexteNullable(reader, 5),
+                    reader.GetInt32(6), reader.GetInt32(7)));
+            }
+
+            return liste;
+        }
+
+        public async Task<InfosProduitHauteur?> RecupererInfosProduitHauteur(int idProduit)
+        {
+            await using var conn = new SqlConnection(ConnectionString);
+            await conn.OpenAsync();
+
+            await using var cmd = CreerCommande(conn, "usp_InfosProduitHauteur");
+            cmd.Parameters.AddWithValue("@produit_id", idProduit);
+
+            await using var reader = await cmd.ExecuteReaderAsync();
+            if (!await reader.ReadAsync())
+                return null;
+
+            return new InfosProduitHauteur(
+                LireEntierNullable(reader, 0), LireEntierNullable(reader, 1),
+                LireEntierNullable(reader, 2), LireEntierNullable(reader, 3));
+        }
+
+        public async Task<List<ProduitListe>> RecupererProduits()
+        {
+            var liste = new List<ProduitListe>();
+
+            await using var conn = new SqlConnection(ConnectionString);
+            await conn.OpenAsync();
+
+            await using var cmd = CreerCommande(conn, "usp_ListeProduits");
+            await using var reader = await cmd.ExecuteReaderAsync();
+            while (await reader.ReadAsync())
+                liste.Add(new ProduitListe(reader.GetInt32(0), reader.GetString(1), reader.GetString(2)));
+
+            return liste;
+        }
+
+        public async Task AjouterEnHauteur(int numAllee, int numEtage, int numEmplacement, int idProduit, int quantite)
+        {
+            await using var conn = new SqlConnection(ConnectionString);
+            await conn.OpenAsync();
+
+            await using var cmd = CreerCommande(conn, "usp_AjouterEnHauteur");
+            cmd.Parameters.AddWithValue("@allee_num", numAllee);
+            cmd.Parameters.AddWithValue("@etage_num", numEtage);
+            cmd.Parameters.AddWithValue("@num", numEmplacement);
+            cmd.Parameters.AddWithValue("@produit_id", idProduit);
+            cmd.Parameters.AddWithValue("@quantite", quantite);
 
             await cmd.ExecuteNonQueryAsync();
         }

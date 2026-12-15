@@ -67,7 +67,6 @@ namespace AP2_prepOrder
             return new SqlConnection(ConnectionString);
         }
 
-        public async Task<UtilisateurConnecte?> Authentification(string identifiant, string motDePasse)
         // Crée une commande qui appelle une procédure stockée
         private static SqlCommand CreerCommande(SqlConnection conn, string nomProcedure)
         {
@@ -100,9 +99,6 @@ namespace AP2_prepOrder
                 reader.GetString(reader.GetOrdinal("nom")),
                 reader.GetString(reader.GetOrdinal("role")));
         }
-
-
-        public async Task<List<Demande>> RecupererDemandes()
 
         public async Task<string> RecupererNbDemandesOuvertes()
         {

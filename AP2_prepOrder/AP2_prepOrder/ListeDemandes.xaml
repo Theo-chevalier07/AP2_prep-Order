@@ -30,7 +30,7 @@
             </StackPanel>
         </Border>
         <StackPanel Grid.Row="1" HorizontalAlignment="Left" Margin="15,30,0,0">
-            <ListView Name="lv_demandes" SelectionMode="Single" Width="800" Height="150" FontSize="14" Background="White" SelectionChanged="lv_demandes_SelectionChanged">
+            <ListView Name="lv_demandes" SelectionMode="Single" Width="800" Height="150" FontSize="14" Background="White">
                 <ListView.View>
                     <GridView>
                         <GridViewColumn Header="N°" Width="50">
@@ -68,7 +68,7 @@
                         <GridViewColumn Header="Demandée par" Width="150">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding DemandeePar}" Foreground="Black" />
+                                    <TextBlock Text="{Binding Preparateur}" Foreground="Black" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -86,7 +86,7 @@
                         <GridViewColumn Header="" Width="170">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <Button Width="150" Height="30" Cursor="Hand" Content="{Binding TexteBouton}" Foreground="{Binding CouleurTexteBouton}">
+                                    <Button Name="ListeBouton" Width="150" Height="30" Cursor="Hand" Content="{Binding TexteBouton}" Foreground="{Binding CouleurTexteBouton}" Click="ListeBouton_Click">
                                         <Button.Style>
                                             <Style TargetType="Button">
                                                 <Setter Property="Background">
@@ -120,7 +120,7 @@
             </StackPanel>
         </Border>
         <StackPanel Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="15,0,0,50">
-            <ListView Name="lv_demandes_traitees" SelectionMode="Single" Width="800" Height="150" FontSize="14" Background="White" SelectionChanged="lv_demandes_SelectionChanged">
+            <ListView Name="lv_demandes_traitees" SelectionMode="Single" Width="800" Height="150" FontSize="14" Background="White">
                 <ListView.View>
                     <GridView>
                         <GridViewColumn Header="N°" Width="50">
@@ -178,18 +178,67 @@
             </ListView>
         </StackPanel>
         
-        <Border Grid.Row="1" Width="400" Height="30" HorizontalAlignment="Right" VerticalAlignment="Top" Background="White" BorderBrush="SlateGray" BorderThickness="0.5" Margin="0,0,15,0">
+        <Border Name="titreDemande" Grid.Row="1" Width="400" Height="30" HorizontalAlignment="Right" VerticalAlignment="Top" Background="White" BorderBrush="SlateGray" BorderThickness="0.5" Margin="0,0,15,0">
             <StackPanel VerticalAlignment="Center">
-                <TextBlock Text="Détail de la demande " FontSize="16" Margin="15,0,0,0" />
+                <TextBlock Name="tbNumero" Text="Numéro" FontSize="16" Margin="15,0,0,0" />
+                <TextBlock Name="tbStatut" Text="Statut" FontSize="16" Margin="0,-20,15,0" HorizontalAlignment="Right" />
             </StackPanel>
         </Border>
-        <Border Grid.Row="1" Width="400" Height="410" HorizontalAlignment="Right" VerticalAlignment="Top" Background="White" BorderBrush="SlateGray" BorderThickness="0.5" Margin="0,30,15,0">
+        <Border Name="detailDemande" Grid.Row="1" Width="400" Height="410" HorizontalAlignment="Right" VerticalAlignment="Top" Background="White" BorderBrush="SlateGray" BorderThickness="0.5" Margin="0,30,15,0">
             <StackPanel VerticalAlignment="Top">
-                <TextBlock Text="Nom du produit " FontSize="24" FontWeight="Bold" Margin="15,10,0,0" />
-                <TextBlock Text="Quantité demandée " FontSize="16" Margin="15,10,0,0" />
-                <TextBlock Text="Quantité " FontSize="16" Margin="0,-20,15,0" HorizontalAlignment="Right" />
+                <TextBlock Name="tbNomProduit" Text="Nom du produit" FontSize="24" FontWeight="Bold" Margin="15,10,0,0" />
+                <TextBlock Text="Quantité demandée" FontSize="16" Margin="15,10,0,0" />
+                <TextBlock Name="tbQuantite" Text="Quantité" FontSize="16" Margin="0,-20,15,0" HorizontalAlignment="Right" />
                 <Border Width="375" Height="1" Background="LightGray" Margin="0,5,0,0" />
-                <TextBlock Text="Quantité demandée " FontSize="16" Margin="15,10,0,0" />
+                <TextBlock Text="Zone de destination" FontSize="16" Margin="15,10,0,0" />
+                <TextBlock Name="tbZone" Text="Zone" FontSize="16" Margin="0,-20,15,0" HorizontalAlignment="Right" />
+                <Border Width="375" Height="1" Background="LightGray" Margin="0,5,0,0" />
+                <TextBlock Text="Demandée par" FontSize="16" Margin="15,10,0,0" />
+                <TextBlock Name="tbPreparateur" Text="Préparateur" FontSize="16" Margin="0,-20,15,0" HorizontalAlignment="Right" />
+                <Border Width="375" Height="1" Background="LightGray" Margin="0,5,0,0" />
+                <TextBlock Text="Cariste" FontSize="16" Margin="15,10,0,0" />
+                <TextBlock Name="tbCariste" Text="Cariste" FontSize="16" Margin="0,-20,15,0" HorizontalAlignment="Right" />
+                <Border Width="175" Height="80" HorizontalAlignment="Left" BorderBrush="LightGray" BorderThickness="2" Margin="15,20,0,0">
+                    <StackPanel>
+                        <TextBlock Text="PRENDRE EN HAUTEUR" FontWeight="Bold" FontSize="14" Margin="5,5,0,0" />
+                        <TextBlock Name="tbHautAllee" Text="Allée" FontSize="14" Margin="5,5,0,0" />
+                        <TextBlock Name="tbHautEtage" Text="Étage" FontSize="14" Margin="50,-18,0,0" />
+                        <TextBlock Name="tbHautNum" Text="Empl." FontSize="14" Margin="5,5,0,0" />
+                        <TextBlock Name="tbHautColis" Text="Colis" FontSize="14" Margin="50,-19,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Width="175" Height="80" HorizontalAlignment="Right" BorderBrush="LightGray" BorderThickness="2" Margin="0,-80,15,0">
+                    <StackPanel>
+                        <TextBlock Text="DÉPOSER AU PICKING" FontWeight="Bold" FontSize="14" Margin="5,5,0,0" />
+                        <TextBlock Name="tbPickAllee" Text="Allée" FontSize="14" Margin="5,5,0,0" />
+                        <TextBlock Name="tbPickEtage" Text="Étage" FontSize="14" Margin="50,-18,0,0" />
+                        <TextBlock Name="tbPickNum" Text="Empl." FontSize="14" Margin="5,5,0,0" />
+                        <TextBlock Name="tbPickColis" Text="Colis" FontSize="14" Margin="50,-19,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Width="375" Height="1" Background="LightGray" Margin="0,65,0,0" />
+                <Button Name="RendreDemande" Content="Rendre la demande" Width="150" Height="25" HorizontalAlignment="Left" FontSize="14" FontWeight="Bold" BorderBrush="Black" BorderThickness="1.5" Background="White" Cursor="Hand" Margin="5,20,0,0" Click="RendreDemande_Click"></Button>
+                <Button Name="Confirmer" Content="Confirmer le déplacement" Width="225" Height="35" HorizontalAlignment="Right" FontSize="16" FontWeight="Bold" Foreground="White" Cursor="Hand" Margin="0,-35,5,0" Click="Confirmer_Click">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Background">
+                                <Setter.Value>
+                                    <SolidColorBrush Color="Firebrick"/>
+                                </Setter.Value>
+                            </Setter>
+
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Button.Style>
+                </Button>
             </StackPanel>
         </Border>
     </Grid>

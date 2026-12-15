@@ -14,7 +14,7 @@
 
         <Menu Grid.Row="0" Background="White">
             <MenuItem Header="Demandes" Click="MenuItem_Click" />
-            <MenuItem Header="Confirmer sotckage" Click="MenuItem_Click" />
+            <MenuItem Header="Confirmer stockage" Click="MenuItem_Click" />
             <MenuItem Header="Stockage hauteur" Click="MenuItem_Click" />
             <MenuItem Header="Actualiser" Click="MenuItem_Click" />
             <MenuItem Header="Déconnexion" Click="MenuItem_Click" />

@@ -12,23 +12,35 @@ namespace AP2_prepOrder
         public string Recue { get; set; }
         public string Produit { get; set; }
         public string Zone { get; set; }
-        public string CouleurZone { get; set; }
-        public string DemandeePar { get; set; }
         public string Statut { get; set; }
-        public string CouleurStatut { get; set; }
-        public string CouleurBouton { get; set; }
-        public string TexteBouton { get; set; }
-        public string CouleurTexteBouton { get; set; }
+        public string Preparateur { get; set; }
+        public string Cariste { get; set; }
 
-        public Demande(string leNumero, string laRecue, string leProduit, string laZone, string laDemandeePar, string leStatut)
+        // Propriétés servant à de la décoration dans une list view
+
+        public string? CouleurZone { get; set; }
+        public string? CouleurStatut { get; set; }
+        public string? CouleurBouton { get; set; }
+        public string? TexteBouton { get; set; }
+        public string? CouleurTexteBouton { get; set; }
+        
+
+        public Demande(string leNumero, string laRecue, string leProduit, string laZone, string leStatut, string lePreparateur, string leCariste)
         {
 
             this.Numero = leNumero;
             this.Recue = laRecue;
             this.Produit = leProduit;
             this.Zone = laZone;
-            this.DemandeePar = laDemandeePar;
             this.Statut = leStatut;
+            this.Preparateur = lePreparateur;
+            this.Cariste = leCariste;
+
+            this.CouleurZone = null;
+            this.CouleurStatut = null;
+            this.CouleurBouton = null;
+            this.TexteBouton = null;
+            this.CouleurTexteBouton = null;
 
             if (this.Zone == "Sec")
             {
@@ -46,27 +58,20 @@ namespace AP2_prepOrder
             if (this.Statut == "En attente")
             {
                 this.CouleurStatut = "DarkGray";
-            }
-            else if (this.Statut == "En cours")
-            {
-                this.CouleurStatut = "DodgerBlue";
-            }
-            else
-            {
-                this.CouleurStatut = "Green";
-            }
-
-            if (this.Statut == "En attente")
-            {
                 this.CouleurBouton = "Red";
                 this.TexteBouton = "Prendre en charge";
                 this.CouleurTexteBouton = "White";
             }
-            else
+            else if (this.Statut == "En cours")
             {
+                this.CouleurStatut = "DodgerBlue";
                 this.CouleurBouton = "White";
                 this.TexteBouton = "Ouvrir";
                 this.CouleurTexteBouton = "Black";
+            }
+            else
+            {
+                this.CouleurStatut = "Green";
             }
 
         }

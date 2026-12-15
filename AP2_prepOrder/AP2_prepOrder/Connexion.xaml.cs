@@ -29,6 +29,8 @@ namespace AP2_prepOrder
                 }
                 else
                 {
+                    Session.Connecter(user);   // <- on mémorise l'utilisateur
+
                     if (user.Role == "Responsable")
                     {
                         MainWindow mainWindow = (MainWindow)Application.Current.MainWindow;

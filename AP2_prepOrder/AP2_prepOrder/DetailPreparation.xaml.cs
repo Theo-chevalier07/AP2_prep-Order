@@ -172,7 +172,13 @@ namespace AP2_prepOrder
                     e.Row.Background = Brushes.White;
                 }
 
-                RemplirLigneDataGrid(e.Row, item);
+                Dispatcher.BeginInvoke(
+                    new Action(delegate
+                    {
+                        RemplirLigneDataGrid(e.Row, item);
+                    }),
+                    System.Windows.Threading.DispatcherPriority.Loaded
+                );
             }
             else
             {
@@ -355,7 +361,7 @@ namespace AP2_prepOrder
             }
             else
             {
-                // Ouvre l'écran de signalement en lui transmettant la préparation et la ligne concernée
+                MessageBox.Show("Navigation vers l'écran de signalement non configurée.");
             }
         }
 

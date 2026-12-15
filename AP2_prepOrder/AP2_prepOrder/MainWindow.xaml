@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:AP2_prepOrder"
         mc:Ignorable="d"
-        Title="Prep'Order - Gestion des préparations de commande" Icon="/icon.png">
+        Title="Prep'Order - Gestion des préparations de commande" Icon="/assets/icon.png">
     <Viewbox Stretch="Uniform">
         <Grid Height="720" Width="1280">
             <ContentControl x:Name="MainContent" />

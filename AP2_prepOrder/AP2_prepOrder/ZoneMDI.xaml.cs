@@ -375,17 +375,35 @@ namespace AP2_prepOrder
 
         private void BtnDemandesReappro_Click(object sender, RoutedEventArgs e)
         {
-            OuvrirFenetreMdi("Liste des demandes de réapprovisionnement", new TextBlock { Text = "Écran : Demandes de réapprovisionnement", Margin = new Thickness(15) });
+            UtilisateurConnecte? utilisateur = GetUtilisateurActif();
+
+            if (utilisateur != null)
+            {
+                ListeDemandes vueDemandes = new ListeDemandes();
+                OuvrirFenetreMdi("Liste des demandes de réapprovisionnement", vueDemandes, 1120, 620);
+            }
         }
 
         private void BtnConfirmerStockage_Click(object sender, RoutedEventArgs e)
         {
-            OuvrirFenetreMdi("Confirmer le stockage", new TextBlock { Text = "Écran : Confirmation du déplacement", Margin = new Thickness(15) });
+            UtilisateurConnecte? utilisateur = GetUtilisateurActif();
+
+            if (utilisateur != null)
+            {
+                ConfirmerStockageControl vueConfirmerStockage = new ConfirmerStockageControl();
+                OuvrirFenetreMdi("Confirmer le stockage", vueConfirmerStockage, 1000, 580);
+            }
         }
 
         private void BtnStockageHauteur_Click(object sender, RoutedEventArgs e)
         {
-            OuvrirFenetreMdi("Stockage hauteur", new TextBlock { Text = "Écran : Stockage en hauteur", Margin = new Thickness(15) });
+            UtilisateurConnecte? utilisateur = GetUtilisateurActif();
+
+            if (utilisateur != null)
+            {
+                StockageHauteurControl vueStockageHauteur = new StockageHauteurControl();
+                OuvrirFenetreMdi("Stockage hauteur", vueStockageHauteur, 1000, 580);
+            }
         }
 
         private void BtnActualiser_Click(object sender, RoutedEventArgs e)

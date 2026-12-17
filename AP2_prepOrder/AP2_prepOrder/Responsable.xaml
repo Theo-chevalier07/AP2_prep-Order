@@ -111,7 +111,7 @@
                 <!-- 1. Fichier à importer -->
                 <Border Grid.Row="0" Style="{StaticResource CardBorder}">
                     <StackPanel>
-                        <TextBlock Text="1 · Fichier à importer" FontSize="15" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,14"/>
+                        <TextBlock Text="Fichier à importer" FontSize="15" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,14"/>
                         <TextBlock Text="Fichier de commandes (.csv)" FontSize="12" FontWeight="SemiBold" Foreground="#334155" Margin="0,0,0,6"/>
 
                         <Grid>
@@ -156,8 +156,6 @@
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
 
-                        <TextBlock Grid.Row="0" Text="2 · Contrôle des lignes" FontSize="15" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,14"/>
-
                         <ItemsControl Grid.Row="1" x:Name="ControleItemsControl">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
@@ -195,7 +193,7 @@
                     </Grid.RowDefinitions>
 
                     <Grid Grid.Row="0">
-                        <TextBlock Text="3 · Lignes détectées" FontSize="15" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
+                        <TextBlock Text="Lignes détectées" FontSize="15" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
                         <Border HorizontalAlignment="Right" Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="10,4">
                             <TextBlock x:Name="ValidCountBadgeText" Text="0 ligne valide" FontSize="12" FontWeight="SemiBold" Foreground="#334155"/>
                         </Border>
@@ -208,12 +206,6 @@
                             <ColumnDefinition Width="12"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-
-                        <TextBox x:Name="SearchTextBox"
-                                 Grid.Column="2"
-                                 Height="32"
-                                 Padding="8,4"
-                                 VerticalContentAlignment="Center"/>
                     </Grid>
 
                     <ListView Grid.Row="4"

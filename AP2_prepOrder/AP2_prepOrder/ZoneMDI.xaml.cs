@@ -274,7 +274,8 @@ namespace AP2_prepOrder
 
         private void BtnImporterCsv_Click(object sender, RoutedEventArgs e)
         {
-            OuvrirFenetreMdi("Importer un fichier CSV", new TextBlock { Text = "Écran : Import CSV", Margin = new Thickness(15) });
+            Responsable vueResponsable = new Responsable();
+            OuvrirFenetreMdi("Importer un fichier CSV", vueResponsable, 1220, 660);
         }
 
         private void BtnCommandes_Click(object sender, RoutedEventArgs e)
@@ -294,7 +295,8 @@ namespace AP2_prepOrder
 
         private void BtnUtilisateurs_Click(object sender, RoutedEventArgs e)
         {
-            OuvrirFenetreMdi("Gestion des utilisateurs", new TextBlock { Text = "Écran : Gestion des utilisateurs", Margin = new Thickness(15) });
+            modifUtilisateur vueModifUtilisateur = new modifUtilisateur();
+            OuvrirFenetreMdi("Gestion des utilisateurs", vueModifUtilisateur, 1280, 700);
         }
 
         private void BtnMesPreparations_Click(object sender, RoutedEventArgs e)

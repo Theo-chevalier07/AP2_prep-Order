@@ -99,7 +99,7 @@ namespace AP2_prepOrder
 
         public async Task<int> ImporterDonneesCsv(List<string[]> donnees)
         {
-            const string nomProcedure = "dbo.sp_ImporterDonneesCsv";
+            const string nomProcedure = "dbo.prc_ImporterDonneesCsv";
 
             await using var conn = new SqlConnection(ConnectionString);
             await conn.OpenAsync();

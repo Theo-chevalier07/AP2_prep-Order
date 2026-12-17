@@ -55,7 +55,7 @@ namespace AP2_prepOrder
             ValidateButton.IsEnabled = lesDonnees.Count > 0;
         }
 
-            private static List<string[]> LireCsvEnListe(string cheminFichier, char separateur)
+        private static List<string[]> LireCsvEnListe(string cheminFichier, char separateur)
         {
             var lignes = new List<string[]>();
 
@@ -109,5 +109,6 @@ namespace AP2_prepOrder
                 MessageBox.Show($"Erreur lors de l'import : {ex.Message}", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
     }
 }

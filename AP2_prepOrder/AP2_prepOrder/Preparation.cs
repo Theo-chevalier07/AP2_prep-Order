@@ -17,17 +17,52 @@ namespace AP2_prepOrder
         private int totalLignes;
         private List<LigneCommande> lignes;
 
-        public Preparation()
+        public Preparation(
+            int id,
+            string numero,
+            string commande,
+            string magasin,
+            string zone,
+            string statut,
+            int lignesTerminees,
+            int totalLignes)
         {
-            this.numero = string.Empty;
-            this.commande = string.Empty;
-            this.magasin = string.Empty;
-            this.zone = string.Empty;
-            this.statut = "Assignée";
-            this.lignesTerminees = 0;
-            this.totalLignes = 0;
+            this.id = id;
+            this.numero = numero;
+            this.commande = commande;
+            this.magasin = magasin;
+            this.zone = zone;
+
+            if (!string.IsNullOrWhiteSpace(statut))
+            {
+                this.statut = statut;
+            }
+            else
+            {
+                this.statut = "Assignée";
+            }
+
+            if (lignesTerminees >= 0)
+            {
+                this.lignesTerminees = lignesTerminees;
+            }
+            else
+            {
+                this.lignesTerminees = 0;
+            }
+
+            if (totalLignes >= 0)
+            {
+                this.totalLignes = totalLignes;
+            }
+            else
+            {
+                this.totalLignes = 0;
+            }
+
             this.lignes = new List<LigneCommande>();
         }
+
 
         // --- Getters et Setters ---
 

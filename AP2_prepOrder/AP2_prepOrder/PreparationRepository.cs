@@ -24,15 +24,15 @@ namespace AP2_prepOrder
             using var reader = cmd.ExecuteReader();
             while (reader.Read())
             {
-                Preparation prep = new Preparation();
-                prep.SetId(reader.GetInt32(reader.GetOrdinal("Id")));
-                prep.SetNumero(reader.GetString(reader.GetOrdinal("Numero")));
-                prep.SetCommande(reader.GetString(reader.GetOrdinal("Commande")));
-                prep.SetMagasin(reader.GetString(reader.GetOrdinal("Magasin")));
-                prep.SetZone(reader.GetString(reader.GetOrdinal("Zone")));
-                prep.SetStatut(reader.GetString(reader.GetOrdinal("Statut")));
-                prep.SetTotalLignes(reader.GetInt32(reader.GetOrdinal("TotalLignes")));
-                prep.SetLignesTerminees(reader.GetInt32(reader.GetOrdinal("LignesTerminees")));
+                Preparation prep = new Preparation(
+                    reader.GetInt32(reader.GetOrdinal("Id")),
+                    reader.GetString(reader.GetOrdinal("Numero")),
+                    reader.GetString(reader.GetOrdinal("Commande")),
+                    reader.GetString(reader.GetOrdinal("Magasin")),
+                    reader.GetString(reader.GetOrdinal("Zone")),
+                    reader.GetString(reader.GetOrdinal("Statut")),
+                    reader.GetInt32(reader.GetOrdinal("LignesTerminees")),
+                    reader.GetInt32(reader.GetOrdinal("TotalLignes")));
 
                 liste.Add(prep);
             }
@@ -57,16 +57,16 @@ namespace AP2_prepOrder
             using var reader = cmd.ExecuteReader();
             while (reader.Read())
             {
-                LigneCommande ligne = new LigneCommande();
-                ligne.SetPreparationId(reader.GetInt32(reader.GetOrdinal("PreparationId")));
-                ligne.SetProduitId(reader.GetInt32(reader.GetOrdinal("ProduitId")));
-                ligne.SetOrdrePicking(ordrePicking);
-                ligne.SetProduit(reader.GetString(reader.GetOrdinal("Produit")));
-                ligne.SetEmplacement(reader.GetString(reader.GetOrdinal("Emplacement")));
-                ligne.SetQuantiteAPrelever(reader.GetInt32(reader.GetOrdinal("QuantiteAPrelever")));
-                ligne.SetQuantitePrelevee(reader.GetInt32(reader.GetOrdinal("QuantitePreleve")));
-                ligne.SetStockPickingRestant(reader.GetInt32(reader.GetOrdinal("StockPickingRestant")));
-                ligne.SetEtat(reader.GetString(reader.GetOrdinal("Etat")));
+                LigneCommande ligne = new LigneCommande(
+                    reader.GetInt32(reader.GetOrdinal("PreparationId")),
+                    reader.GetInt32(reader.GetOrdinal("ProduitId")),
+                    ordrePicking,
+                    reader.GetString(reader.GetOrdinal("Produit")),
+                    reader.GetString(reader.GetOrdinal("Emplacement")),
+                    reader.GetInt32(reader.GetOrdinal("QuantiteAPrelever")),
+                    reader.GetInt32(reader.GetOrdinal("QuantitePreleve")),
+                    reader.GetInt32(reader.GetOrdinal("StockPickingRestant")),
+                    reader.GetString(reader.GetOrdinal("Etat")));
 
                 lignes.Add(ligne);
                 ordrePicking = ordrePicking + 1;

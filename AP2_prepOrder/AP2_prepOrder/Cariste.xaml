@@ -1,0 +1,25 @@
+﻿<UserControl x:Class="AP2_prepOrder.Cariste"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:AP2_prepOrder"
+             mc:Ignorable="d" 
+             d:DesignHeight="720" d:DesignWidth="1280">
+    <Grid Background="LightGray">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="0.5*" />
+            <RowDefinition Height="5*" />
+        </Grid.RowDefinitions>
+
+        <Menu Grid.Row="0" Background="White">
+            <MenuItem Header="Demandes" Click="MenuItem_Click" />
+            <MenuItem Header="Confirmer stockage" Click="MenuItem_Click" />
+            <MenuItem Header="Stockage hauteur" Click="MenuItem_Click" />
+            <MenuItem Header="Actualiser" Click="MenuItem_Click" />
+            <MenuItem Header="Déconnexion" Click="MenuItem_Click" />
+        </Menu>
+
+        <ContentControl x:Name="ContentArea" Grid.Row="1" />
+    </Grid>
+</UserControl>

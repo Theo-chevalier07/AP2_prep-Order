@@ -99,7 +99,7 @@ namespace AP2_prepOrder
             try
             {
                 var bdd = new BDD();
-                int nbTraitees = await bdd.ImporterDonneesCsv(lesDonnees);
+                int nbTraitees = 0;
 
                 MessageBox.Show($"{nbTraitees} ligne(s) traitée(s) via la procédure stockée.", "Succès", MessageBoxButton.OK, MessageBoxImage.Information);
             }

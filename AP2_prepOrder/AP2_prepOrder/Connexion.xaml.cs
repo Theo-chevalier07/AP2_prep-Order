@@ -30,6 +30,7 @@ namespace AP2_prepOrder
                 }
 
                 string nomComplet = $"{user.Prenom} {user.Nom}".Trim();
+                Session.Connecter(user);
 
                 if (user.Role == "Responsable")
                 {

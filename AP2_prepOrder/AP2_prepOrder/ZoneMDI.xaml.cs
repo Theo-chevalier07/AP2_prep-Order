@@ -129,6 +129,11 @@ namespace AP2_prepOrder
                 ActualiserFenetresMesPreparations();
             }));
 
+            vueDetail.SetSurSignalerProbleme(new Action<Preparation, LigneCommande?>(delegate (Preparation prepCourante, LigneCommande? ligneCourante)
+            {
+                OuvrirVueSignalerProbleme(prepCourante, ligneCourante, utilisateur, vueDetail);
+            }));
+
             OuvrirFenetreMdi(
                 "Détails - " + preparation.GetNumero(),
                 vueDetail,
@@ -342,22 +347,65 @@ namespace AP2_prepOrder
 
         private void BtnNotifierCariste_Click(object sender, RoutedEventArgs e)
         {
-            OuvrirFenetreMdi("Notifier le cariste", new TextBlock { Text = "Écran : Problème picking / réapprovisionnement", Margin = new Thickness(15) });
+            UtilisateurConnecte? utilisateur = GetUtilisateurActif();
+
+            if (utilisateur != null)
+            {
+                List<Preparation> preparations = _repo.GetPreparations(_utilisateurId);
+                Preparation? preparationEnCours = null;
+                bool trouve = false;
+
+                foreach (Preparation p in preparations)
+                {
+                    if (trouve == false && (p.GetStatut() == "En cours" || p.GetStatut() == "Problème signalé"))
+                    {
+                        preparationEnCours = p;
+                        trouve = true;
+                    }
+                }
+
+                if (preparationEnCours == null)
+                {
+                    MessageBox.Show("Aucune préparation en cours pour le moment.");
+                }
+                else
+                {
+                    OuvrirVueSignalerProbleme(preparationEnCours, null, utilisateur, null);
+                }
+            }
         }
 
         private void BtnDemandesReappro_Click(object sender, RoutedEventArgs e)
         {
-            OuvrirFenetreMdi("Liste des demandes de réapprovisionnement", new TextBlock { Text = "Écran : Demandes de réapprovisionnement", Margin = new Thickness(15) });
+            UtilisateurConnecte? utilisateur = GetUtilisateurActif();
+
+            if (utilisateur != null)
+            {
+                ListeDemandes vueDemandes = new ListeDemandes();
+                OuvrirFenetreMdi("Liste des demandes de réapprovisionnement", vueDemandes, 1120, 620);
+            }
         }
 
         private void BtnConfirmerStockage_Click(object sender, RoutedEventArgs e)
         {
-            OuvrirFenetreMdi("Confirmer le stockage", new TextBlock { Text = "Écran : Confirmation du déplacement", Margin = new Thickness(15) });
+            UtilisateurConnecte? utilisateur = GetUtilisateurActif();
+
+            if (utilisateur != null)
+            {
+                ConfirmerStockageControl vueConfirmerStockage = new ConfirmerStockageControl();
+                OuvrirFenetreMdi("Confirmer le stockage", vueConfirmerStockage, 1000, 580);
+            }
         }
 
         private void BtnStockageHauteur_Click(object sender, RoutedEventArgs e)
         {
-            OuvrirFenetreMdi("Stockage hauteur", new TextBlock { Text = "Écran : Stockage en hauteur", Margin = new Thickness(15) });
+            UtilisateurConnecte? utilisateur = GetUtilisateurActif();
+
+            if (utilisateur != null)
+            {
+                StockageHauteurControl vueStockageHauteur = new StockageHauteurControl();
+                OuvrirFenetreMdi("Stockage hauteur", vueStockageHauteur, 1000, 580);
+            }
         }
 
         private void BtnActualiser_Click(object sender, RoutedEventArgs e)
@@ -390,6 +438,32 @@ namespace AP2_prepOrder
             {
                 contentControlParent.Content = pageConnexion;
             }
+        }
+
+        private void OuvrirVueSignalerProbleme(
+            Preparation preparation,
+            LigneCommande? ligne,
+            UtilisateurConnecte utilisateur,
+            DetailPreparation? vueDetailSource)
+        {
+            SignalerProbleme vueProbleme = new SignalerProbleme(preparation, ligne, utilisateur);
+
+            vueProbleme.SetSurRetour(new Action(delegate
+            {
+                if (vueDetailSource != null)
+                {
+                    vueDetailSource.ChargerLignes();
+                }
+
+                ActualiserFenetresMesPreparations();
+            }));
+
+            OuvrirFenetreMdi(
+                "Statut et signalement - " + preparation.GetNumero(),
+                vueProbleme,
+                1120,
+                640
+            );
         }
     }
 }

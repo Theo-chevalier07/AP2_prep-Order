@@ -1,0 +1,294 @@
+﻿<UserControl x:Class="AP2_prepOrder.StockageHauteurControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignWidth="1280" d:DesignHeight="650"
+             Width="1280" Height="650"
+             Background="#F4F5F7" FontFamily="Segoe UI" FontSize="13">
+
+    <UserControl.Resources>
+        <!-- Couleurs -->
+        <SolidColorBrush x:Key="Rouge" Color="#C8102E"/>
+        <SolidColorBrush x:Key="Bordure" Color="#D9DDE3"/>
+        <SolidColorBrush x:Key="TexteGris" Color="#6B7280"/>
+        <SolidColorBrush x:Key="TexteFonce" Color="#1F2937"/>
+
+        <!-- Carte blanche -->
+        <Style x:Key="Carte" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Bordure}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+        </Style>
+
+        <!-- Petit libellé gris -->
+        <Style x:Key="Etiquette" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Foreground" Value="{StaticResource TexteGris}"/>
+        </Style>
+
+        <!-- Bouton contour (fond, bordure et texte définis sur chaque bouton) -->
+        <Style x:Key="BoutonContour" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Bordure}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="{StaticResource TexteFonce}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="14,7"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.8"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Bouton plein (rouge) -->
+        <Style x:Key="BoutonRouge" TargetType="Button" BasedOn="{StaticResource BoutonContour}">
+            <Setter Property="Background" Value="{StaticResource Rouge}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Rouge}"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <!-- Pastille de légende -->
+        <Style x:Key="Pastille" TargetType="Border">
+            <Setter Property="Width" Value="14"/>
+            <Setter Property="Height" Value="14"/>
+            <Setter Property="CornerRadius" Value="3"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="16" TextElement.Foreground="#1F2937">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Titre de la page -->
+        <TextBlock Grid.Row="0" Text="Gestion du stockage en hauteur" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+
+        <!-- ===================== Indicateurs ===================== -->
+        <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,12">
+            <Border Style="{StaticResource Carte}" Padding="16,10" Margin="0,0,12,0">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock x:Name="tbKpiOcc" Text="–" FontSize="28" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="Emplacements occupés" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="tbKpiOccSous" Style="{StaticResource Etiquette}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Carte}" Padding="16,10" Margin="0,0,12,0">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock x:Name="tbKpiTaux" Text="–" FontSize="28" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="Taux d'occupation" FontWeight="SemiBold"/>
+                        <TextBlock Text="en nombre d'emplacements" Style="{StaticResource Etiquette}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Carte}" Padding="16,10" Margin="0,0,12,0">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock x:Name="tbKpiVides" Text="–" FontSize="28" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="Emplacements vides" FontWeight="SemiBold"/>
+                        <TextBlock Text="disponibles pour une palette" Style="{StaticResource Etiquette}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Carte}" Padding="16,10" Background="#FFF8E1" BorderBrush="#F1D38A">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock x:Name="tbKpiBas" Text="–" FontSize="28" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="Stocks bas" FontWeight="SemiBold"/>
+                        <TextBlock Text="sous 30 % de la capacité" Style="{StaticResource Etiquette}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <!-- ===================== Barre de filtres ===================== -->
+        <Border Grid.Row="2" Style="{StaticResource Carte}" Padding="12,8" Margin="0,0,0,12">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Racks en hauteur" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,12,0"/>
+
+                <ComboBox x:Name="cbAllee" Width="110" Height="30" VerticalContentAlignment="Center"
+                          ItemStringFormat="Allée {0}" SelectionChanged="cbAllee_SelectionChanged"/>
+
+                <Grid Margin="10,0,0,0" Width="260">
+                    <TextBox x:Name="tbRecherche" Height="30" VerticalContentAlignment="Center" Padding="6,0"
+                             TextChanged="tbRecherche_TextChanged"/>
+                    <TextBlock x:Name="tbPlaceholder" Text="Rechercher un produit" Margin="9,0,0,0"
+                               VerticalAlignment="Center" IsHitTestVisible="False"
+                               Foreground="{StaticResource TexteGris}"/>
+                </Grid>
+
+                <TextBlock Text="Zone" VerticalAlignment="Center" Margin="16,0,8,0"/>
+                <ComboBox x:Name="cbZone" Width="150" Height="30" VerticalContentAlignment="Center"
+                          SelectionChanged="cbZone_SelectionChanged"/>
+
+                <Button x:Name="btnActualiser" Style="{StaticResource BoutonContour}" Margin="14,0,0,0"
+                        Content="⟳  Actualiser" Click="btnActualiser_Click"/>
+                <Button x:Name="btnAjouter" Style="{StaticResource BoutonContour}" Margin="8,0,0,0"
+                        Background="#E3EEFC" BorderBrush="#9DB8E8" Foreground="#1D4ED8"
+                        Content="+  Ajouter en hauteur" Click="btnAjouter_Click"/>
+            </StackPanel>
+        </Border>
+
+        <!-- ===================== Grille + panneau de droite ===================== -->
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="340"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Grille des racks -->
+            <Border Grid.Column="0" Style="{StaticResource Carte}" Padding="12,10">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <Grid x:Name="gridRack"/>
+                    </ScrollViewer>
+
+                    <!-- Légende -->
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,10,0,0">
+                        <Border Style="{StaticResource Pastille}" Background="#1E6B52" BorderBrush="#1E6B52"/>
+                        <TextBlock Text="Plein (90 % et plus)" Style="{StaticResource Etiquette}" Margin="0,0,18,0"/>
+                        <Border Style="{StaticResource Pastille}" Background="#CFE8DF" BorderBrush="#9CCDB9"/>
+                        <TextBlock Text="Partiel" Style="{StaticResource Etiquette}" Margin="0,0,18,0"/>
+                        <Border Style="{StaticResource Pastille}" Background="#FDF1C7" BorderBrush="#E8B931"/>
+                        <TextBlock Text="Stock bas" Style="{StaticResource Etiquette}" Margin="0,0,18,0"/>
+                        <Border Style="{StaticResource Pastille}" Background="White" BorderBrush="#9CA3AF"/>
+                        <TextBlock Text="Vide" Style="{StaticResource Etiquette}" Margin="0,0,18,0"/>
+                        <Border Style="{StaticResource Pastille}" Background="White" BorderBrush="#C8102E" BorderThickness="2"/>
+                        <TextBlock Text="Emplacement sélectionné" Style="{StaticResource Etiquette}"/>
+                    </StackPanel>
+
+                    <TextBlock Grid.Row="2" Margin="0,8,0,0" TextWrapping="Wrap" Style="{StaticResource Etiquette}"
+                               Text="L'étage 00 correspond au picking (non affiché ici). Les racks en hauteur (étages 1, 2, 3...) ne sont pas limités à 3 niveaux."/>
+                </Grid>
+            </Border>
+
+            <!-- Colonne de droite -->
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="12"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Emplacement sélectionné -->
+                <Border Grid.Row="0" Style="{StaticResource Carte}">
+                    <StackPanel>
+                        <Border BorderBrush="{StaticResource Bordure}" BorderThickness="0,0,0,1" Padding="16,10">
+                            <TextBlock Text="Emplacement sélectionné" FontWeight="Bold"/>
+                        </Border>
+
+                        <!-- Rien de sélectionné -->
+                        <TextBlock x:Name="pnlAucuneSel" Margin="16" TextWrapping="Wrap"
+                                   Text="Clique sur un emplacement de la grille pour voir son détail."
+                                   Foreground="{StaticResource TexteGris}"/>
+
+                        <!-- Détail -->
+                        <StackPanel x:Name="pnlDetail" Margin="16,12,16,14" Visibility="Collapsed">
+                            <TextBlock x:Name="tbDetNom" FontSize="20" FontWeight="Bold" TextWrapping="Wrap"/>
+
+                            <Grid x:Name="pnlLignes" Margin="0,10,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" Text="Code stockage" Margin="0,3,24,3"/>
+                                <TextBlock Grid.Row="0" Grid.Column="1" x:Name="tbDetCode" HorizontalAlignment="Right" FontWeight="SemiBold" Margin="0,3"/>
+                                <TextBlock Grid.Row="1" Text="Emplacement" Margin="0,3,24,3"/>
+                                <TextBlock Grid.Row="1" Grid.Column="1" x:Name="tbDetEmpl" HorizontalAlignment="Right" FontWeight="SemiBold" Margin="0,3"/>
+                                <TextBlock Grid.Row="2" Text="Quantité" Margin="0,3,24,3"/>
+                                <TextBlock Grid.Row="2" Grid.Column="1" x:Name="tbDetQte" HorizontalAlignment="Right" FontWeight="SemiBold" Margin="0,3"/>
+                                <TextBlock Grid.Row="3" Text="Capacité maximale" Margin="0,3,24,3"/>
+                                <TextBlock Grid.Row="3" Grid.Column="1" x:Name="tbDetCap" HorizontalAlignment="Right" FontWeight="SemiBold" Margin="0,3"/>
+                                <TextBlock Grid.Row="4" Text="Zone du produit" Margin="0,3,24,3"/>
+                                <TextBlock Grid.Row="4" Grid.Column="1" x:Name="tbDetZone" HorizontalAlignment="Right" FontWeight="SemiBold" Margin="0,3"/>
+                                <TextBlock Grid.Row="5" Text="Destination picking" Margin="0,3,24,3"/>
+                                <TextBlock Grid.Row="5" Grid.Column="1" x:Name="tbDetPicking" HorizontalAlignment="Right" FontWeight="SemiBold" Margin="0,3"/>
+                            </Grid>
+
+                            <Border x:Name="chipDemande" Background="#E0ECFF" CornerRadius="11" Padding="10,3"
+                                    HorizontalAlignment="Left" Margin="0,10,0,0" Visibility="Collapsed">
+                                <TextBlock x:Name="tbChipDemande" FontSize="11.5" Foreground="#1D4ED8"/>
+                            </Border>
+
+                            <!-- Formulaire « Ajouter en hauteur » (emplacement vide) -->
+                            <StackPanel x:Name="pnlAjout" Margin="0,8,0,0" Visibility="Collapsed">
+                                <TextBlock x:Name="tbAjoutInfo" Style="{StaticResource Etiquette}"/>
+                                <TextBlock Text="Produit" Margin="0,10,0,3" FontWeight="SemiBold"/>
+                                <ComboBox x:Name="cbProduitAjout" Height="30" DisplayMemberPath="Libelle"
+                                          VerticalContentAlignment="Center"/>
+                                <TextBlock Text="Quantité (colis)" Margin="0,10,0,3" FontWeight="SemiBold"/>
+                                <TextBox x:Name="tbQteAjout" Height="30" VerticalContentAlignment="Center" Padding="6,0"/>
+                                <Button x:Name="btnAjouterConfirmer" Style="{StaticResource BoutonRouge}" Margin="0,12,0,0"
+                                        Content="+  Ajouter la palette" Click="btnAjouterConfirmer_Click"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Alertes de stock bas -->
+                <Border Grid.Row="2" Style="{StaticResource Carte}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Border BorderBrush="{StaticResource Bordure}" BorderThickness="0,0,0,1" Padding="16,10">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Alertes de stock bas" FontWeight="Bold"/>
+                                <Border Background="#FDF1C7" CornerRadius="9" Padding="8,0" Margin="8,0,0,0">
+                                    <TextBlock x:Name="tbAlertesCount" Text="0" FontWeight="SemiBold" Foreground="#7A5B00"/>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="16,10,16,0">
+                            <StackPanel x:Name="spAlertes"/>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

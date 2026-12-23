@@ -17,17 +17,70 @@ namespace AP2_prepOrder
         private string etat;
         private string commentaireProbleme;
 
-        public LigneCommande()
+        public LigneCommande(
+            int preparationId,
+            int produitId,
+            int ordrePicking,
+            string produit,
+            string emplacement,
+            int quantiteAPrelever,
+            int quantitePrelevee,
+            int stockPickingRestant,
+            string etat)
         {
-            this.ordrePicking = 0;
-            this.produit = string.Empty;
-            this.emplacement = string.Empty;
-            this.quantiteAPrelever = 0;
-            this.quantitePrelevee = 0;
-            this.stockPickingRestant = 0;
-            this.etat = "À prélever";
-            this.commentaireProbleme = string.Empty;
+            this.preparationId = preparationId;
+            this.produitId = produitId;
+            this.produit = produit;
+            this.emplacement = emplacement;
+
+            if (ordrePicking >= 0)
+            {
+                this.ordrePicking = ordrePicking;
+            }
+            else
+            {
+                this.ordrePicking = 0;
+            }
+
+            if (quantiteAPrelever >= 0)
+            {
+                this.quantiteAPrelever = quantiteAPrelever;
+            }
+            else
+            {
+                this.quantiteAPrelever = 0;
+            }
+
+            if (quantitePrelevee >= 0)
+            {
+                this.quantitePrelevee = quantitePrelevee;
+            }
+            else
+            {
+                this.quantitePrelevee = 0;
+            }
+
+            if (stockPickingRestant >= 0)
+            {
+                this.stockPickingRestant = stockPickingRestant;
+            }
+            else
+            {
+                this.stockPickingRestant = 0;
+            }
+
+            if (!string.IsNullOrWhiteSpace(etat))
+            {
+                this.etat = etat;
+            }
+            else
+            {
+                this.etat = "À prélever";
+            }
+
+            this.commentaireProbleme = "";
         }
+
 
         // --- Getters & Setters ----
 
